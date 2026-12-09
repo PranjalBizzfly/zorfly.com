@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Award, ChartColumn, ClipboardCheck, Heart, Landmark, Star, Target, type LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { TypedText } from "@/components/TypedText";
 import "./recognition.css";
@@ -14,19 +15,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about-zorfly/awards" },
 };
 
-const THEME_ICONS: Record<string, string> = {
-  "Industry Awards": "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13.9 7 22l5-3 5 3-1.5-8.1",
-  "Best Service Provider": "M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z",
-  "Best Assessment Software Company": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z",
-  "B2B Service Excellence": "M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6",
-  "Customer Choice Awards": "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z",
-  "Industry Rankings": "M4 20V10M10 20V4M16 20v-7M22 20H2",
-  "Software & Platform Review Recognition": "M4 4h16v12H4zM8 20h8M12 16v4M8 10l2.5 2.5L16 7",
+const THEME_ICONS: Record<string, LucideIcon> = {
+  "Industry Awards": Award,
+  "Best Service Provider": Star,
+  "Best Assessment Software Company": Target,
+  "B2B Service Excellence": Landmark,
+  "Customer Choice Awards": Heart,
+  "Industry Rankings": ChartColumn,
+  "Software & Platform Review Recognition": ClipboardCheck,
 };
 
-const Icon = ({ d, size = 20 }: { d: string; size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
-);
+const Icon = ({ d: Glyph, size = 20 }: { d: LucideIcon; size?: number }) => <Glyph size={size} strokeWidth={1.7} aria-hidden="true" />;
 
 const idx = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -41,7 +40,7 @@ export default function RecognitionPage() {
           <div className="rc-hero-medal">
             <div className="rc-float">
               <Medallion tone="gold" size={176}>
-                <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" /></svg>
+                <Star size={38} fill="currentColor" aria-hidden="true" />
               </Medallion>
               <span className="rc-sweep" aria-hidden="true" />
             </div>

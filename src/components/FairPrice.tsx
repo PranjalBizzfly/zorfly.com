@@ -7,6 +7,7 @@
 import { TypedText } from "@/components/TypedText";
 import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { Building2, CalendarDays, ChartLine, Clock, CreditCard, Globe, Scale, Search, ShieldCheck, Tag, type LucideIcon } from "lucide-react";
 import { MotionConfig, motion, useScroll, useTransform } from "motion/react";
 import { COUNTRIES, DISCOUNTS_APPROVED, GDP_SOURCE, TIERS, tierById, type CountryRow, type TierId } from "@/content/fair-price";
 
@@ -14,9 +15,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.15 } };
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
-const Icon = ({ d }: { d: string }) => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
-);
+const Icon = ({ d: Glyph }: { d: LucideIcon }) => <Glyph size={20} strokeWidth={1.9} aria-hidden="true" />;
 
 function Heading({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: ReactNode }) {
   return (
@@ -28,24 +27,24 @@ function Heading({ eyebrow, title, lead }: { eyebrow: string; title: string; lea
   );
 }
 
-const GLOBE = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20";
-const SHIELD = "M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z";
+const GLOBE = Globe;
+const SHIELD = ShieldCheck;
 
 const HOW = [
   { icon: GLOBE, title: "Based On Your Primary Country", body: "Pricing follows the country where your business is registered and primarily operates, not where an individual user happens to log in from." },
-  { icon: "M3 3v18h18M7 15l4-4 3 3 5-6", title: "Linked To GDP Per Capita", body: "Each country is placed in a pricing tier using its GDP per capita from the World Bank. Lower-income economies fall into tiers with a larger reduction." },
+  { icon: ChartLine, title: "Linked To GDP Per Capita", body: "Each country is placed in a pricing tier using its GDP per capita from the World Bank. Lower-income economies fall into tiers with a larger reduction." },
   { icon: SHIELD, title: "Verified Before It Applies", body: "A country rate applies only after a short verification of your business details. Once approved, it is reflected in the arrangement agreed for your workspace." },
 ];
 
 const RULES = [
   { icon: GLOBE, title: "Eligible Countries", body: "Every country in the table below can apply. Countries without current GDP data are reviewed individually rather than excluded." },
-  { icon: "M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4", title: "Business Size", body: "Intended for small and mid-sized businesses, startups, non-profits and educational organisations. Large enterprises and subsidiaries of multinational groups pay standard pricing." },
+  { icon: Building2, title: "Business Size", body: "Intended for small and mid-sized businesses, startups, non-profits and educational organisations. Large enterprises and subsidiaries of multinational groups pay standard pricing." },
   { icon: SHIELD, title: "Primary Country Verification", body: "We confirm your primary country from business registration, tax or billing records. VPNs, virtual offices or a single team member abroad do not change your tier." },
-  { icon: "M2 7h20v12H2zM2 11h20M6 15h4", title: "Billing And Payment", body: "The billing address and payment method must match the verified country. Billing for each workspace is arranged with Zorfly." },
-  { icon: "M3 5h18v16H3zM3 10h18M8 3v4M16 3v4", title: "Monthly And Annual Billing", body: "Where an approved rate applies, it applies to the billing arrangement agreed for your workspace, whether monthly or annual." },
-  { icon: "M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", title: "Validity And Policy Changes", body: "Rates are reviewed periodically as economic data is updated. If your tier changes, the new rate applies from your next renewal, never mid-term." },
-  { icon: "M9 9l6 6M15 9h.01M9 15h.01M20 12l-8 8-9-9V3h8z", title: "Combining Offers", body: "Country rates cannot be combined with other promotions or campaigns. Where several apply, the single largest reduction is used." },
-  { icon: "M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z", title: "Fair Use", body: "Zorfly may withdraw a rate obtained with inaccurate information. We will tell you first and give you the chance to correct the details." },
+  { icon: CreditCard, title: "Billing And Payment", body: "The billing address and payment method must match the verified country. Billing for each workspace is arranged with Zorfly." },
+  { icon: CalendarDays, title: "Monthly And Annual Billing", body: "Where an approved rate applies, it applies to the billing arrangement agreed for your workspace, whether monthly or annual." },
+  { icon: Clock, title: "Validity And Policy Changes", body: "Rates are reviewed periodically as economic data is updated. If your tier changes, the new rate applies from your next renewal, never mid-term." },
+  { icon: Tag, title: "Combining Offers", body: "Country rates cannot be combined with other promotions or campaigns. Where several apply, the single largest reduction is used." },
+  { icon: Scale, title: "Fair Use", body: "Zorfly may withdraw a rate obtained with inaccurate information. We will tell you first and give you the chance to correct the details." },
 ];
 
 const STEPS = [
@@ -114,7 +113,7 @@ function DiscountTable() {
     <motion.div className="fp-table-card fp-card" {...reveal} transition={{ duration: 0.5, ease: EASE }}>
       <div className="fp-controls">
         <label className="fp-search">
-          <Icon d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.35-4.35" />
+          <Icon d={Search} />
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search country or code…" aria-label="Search countries" />
         </label>
         <label className="fp-select">

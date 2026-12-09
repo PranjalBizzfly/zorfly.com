@@ -45,10 +45,10 @@ export default async function ContentPage({ params }: P) {
         </div>
       )}
       {isSitemap && (
-        <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
+        <div className="container-x pb-8">
           <h2 className="text-2xl font-bold">Featured Pages</h2>
           <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <li><Link href="/zorfly" className="text-link hover:text-link-hover">Zorfly Platform Tour</Link></li>
+            <li><Link href="/zorfly" className="text-link hover:text-link-hover">Zorfly Landing Page</Link></li>
             <li><Link href="/about-zorfly/awards" className="text-link hover:text-link-hover">Recognition</Link></li>
             <li><Link href="/pricing-and-plans/fair-price-guarantee" className="text-link hover:text-link-hover">Fair Price Guarantee</Link></li>
           </ul>

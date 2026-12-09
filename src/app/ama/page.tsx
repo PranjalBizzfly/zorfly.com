@@ -64,7 +64,7 @@ export default function AmaPage() {
         </div>
       </section>
 
-      <section id="ask" className="mx-auto grid max-w-6xl scroll-mt-24 gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1.6fr_1fr] lg:px-8">
+      <section id="ask" className="container-x grid scroll-mt-24 gap-8 py-16 lg:grid-cols-[1.6fr_1fr]">
         <AskForm />
         <aside aria-label="How it works" className="space-y-4 lg:pt-2">
           {[

@@ -88,6 +88,6 @@ export const hasLetter = (l: string) => DIRECTORY.some((d) => letterOf(d.name) =
 export const STRIP = [
   { icon: "mail", title: "Request an integration", body: "Ask us about a connection not listed here.", href: "/company/contact" },
   { icon: "map", title: "Plan an integration", body: "Define the goal, name an owner and pilot first.", href: "/integrations/planning-an-integration" },
-  { icon: "compass", title: "See what Zorfly does", body: "Take the platform tour.", href: "/zorfly" },
+  { icon: "compass", title: "See what Zorfly does", body: "Visit the Zorfly landing page.", href: "/zorfly" },
   { icon: "book", title: "Learn more", body: "Quick answers about integrations.", href: "/integrations/integrations-faqs" },
 ] as const;

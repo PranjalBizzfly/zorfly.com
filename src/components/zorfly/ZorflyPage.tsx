@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Link from "next/link";
+import { ArrowRight, Award, BookOpen, Building2, CalendarDays, Camera, ChartLine, Check, ChevronsLeftRight, ClipboardCheck, Download, KeyRound, Layers, LayoutGrid, LifeBuoy, Mail, Route, ScrollText, ShieldCheck, Sparkles, Users, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { APP_LOGIN_URL } from "@/lib/site";
@@ -29,30 +30,28 @@ function Reveal({ children, delay = 0, className, style }: { children: ReactNode
 }
 
 const P = {
-  check: "M20 6L9 17l-5-5",
-  arrow: "M5 12h14M12 5l7 7-7 7",
-  build: "M4 4h16v12H4zM8 20h8M12 16v4M8 10l2.5 2.5L16 7",
-  calendar: "M3 5h18v16H3zM3 10h18M8 3v4M16 3v4",
-  camera: "M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
-  route: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6",
-  chart: "M3 3v18h18M7 15l4-4 3 3 6-6",
-  users: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
-  book: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5V21h16",
-  award: "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13.9 7 22l5-3 5 3-1.5-8.1",
-  building: "M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4",
-  key: "M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zM15.5 7.5l3 3L22 7l-3-3",
-  shield: "M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z",
-  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
-  spark: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z",
-  download: "M12 3v12M7 10l5 5 5-5M5 21h14",
-  support: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01",
-  log: "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
-  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
-  layers: "M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5",
+  check: Check,
+  arrow: ArrowRight,
+  build: ClipboardCheck,
+  calendar: CalendarDays,
+  camera: Camera,
+  route: Route,
+  chart: ChartLine,
+  users: Users,
+  book: BookOpen,
+  award: Award,
+  building: Building2,
+  key: KeyRound,
+  shield: ShieldCheck,
+  mail: Mail,
+  spark: Sparkles,
+  download: Download,
+  support: LifeBuoy,
+  log: ScrollText,
+  grid: LayoutGrid,
+  layers: Layers,
 };
-const Icon = ({ d, size = 20 }: { d: string; size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
-);
+const Icon = ({ d: Glyph, size = 20 }: { d: LucideIcon; size?: number }) => <Glyph size={size} strokeWidth={1.9} aria-hidden="true" />;
 
 const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 
@@ -324,7 +323,7 @@ function Engine() {
 
 /* ============================================ 4. COMPONENT SHOWCASE (tabs) */
 
-type Tab = { key: string; label: string; icon: string; title: string; body: string; rows?: [string, string][]; test?: boolean; href: string };
+type Tab = { key: string; label: string; icon: LucideIcon; title: string; body: string; rows?: [string, string][]; test?: boolean; href: string };
 const TABS: Tab[] = [
   { key: "mistakes", label: "Mistake finding", icon: P.build, title: "Mistake finding assessments", body: "Tests evaluate the everyday errors that slip through work: grammatical, spelling, formatting and attention-to-detail mistakes.", test: true, href: "/mistake-finding-assessments" },
   { key: "bank", label: "Question bank", icon: P.layers, title: "Question bank and test builder", body: "A shared question bank and a builder for composing tests, in formats from multiple choice to image, document and video faults.", rows: [["Source", "Shared question bank"], ["Builder", "Compose tests from the bank"], ["Formats", "Multiple choice · image · document · video"]], href: "/question-bank-and-test-builder" },
@@ -563,7 +562,7 @@ function Compare() {
               <div className="l3-mess" aria-hidden="true">{["Results.xlsx", "Copy of Results (2)", "marks_final_v3"].map((n, i) => <span key={n} style={{ ["--i" as string]: i }}>{n}</span>)}</div>
             </div>
             <div className="l3-handle" role="slider" tabIndex={0} aria-label="Compare without and with Zorfly" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pos)} style={{ left: `${pos}%` }} onKeyDown={(e) => { if (e.key === "ArrowLeft") setPos((v) => Math.max(4, v - 6)); if (e.key === "ArrowRight") setPos((v) => Math.min(96, v + 6)); }}>
-              <span><Icon d="M9 6l-6 6 6 6M15 6l6 6-6 6" size={16} /></span>
+              <span><Icon d={ChevronsLeftRight} size={16} /></span>
             </div>
           </div>
         </Reveal>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import "flag-icons/css/flag-icons.min.css";
 import { ChevronDown } from "lucide-react";
 import { filterCountries, getCountry } from "@/lib/countries";
 
@@ -96,7 +97,7 @@ export function PhoneField({ id, country, onCountryChange, value, onValueChange,
         aria-label={`Country code, ${current.name} plus ${current.dial}`}
         className="flex shrink-0 items-center gap-1.5 rounded-lg border border-black/15 bg-surface px-2.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
       >
-        <span aria-hidden="true" className="text-base leading-none">{current.flag}</span>
+        <span aria-hidden="true" className={`fi fi-${current.iso.toLowerCase()} flag-ico`} />
         <span className="font-medium">+{current.dial}</span>
         <ChevronDown className="h-4 w-4 opacity-60" aria-hidden="true" />
       </button>
@@ -160,7 +161,7 @@ export function PhoneField({ id, country, onCountryChange, value, onValueChange,
                 onClick={() => pick(c.iso)}
                 className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${i === active ? "bg-tint2" : ""} ${c.iso === country ? "font-semibold" : ""}`}
               >
-                <span aria-hidden="true" className="text-base leading-none">{c.flag}</span>
+                <span aria-hidden="true" className={`fi fi-${c.iso.toLowerCase()} flag-ico`} />
                 <span className="min-w-0 flex-1 truncate">{c.name}</span>
                 <span className="shrink-0 text-fg/70">+{c.dial}</span>
               </li>

@@ -59,7 +59,7 @@ function Hero({ category, page }: { category: CategoryKey; page: PageContent }) 
   return (
     <section className={section}>
       <div className={`absolute inset-0 ${dark ? "bg-grid" : "bg-grid-light"}`} aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:py-16">
+      <div className="container-x relative grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-16">
         <div className="rise min-w-0">
           <Breadcrumbs category={category} page={page} dark={dark} />
           <p
@@ -226,7 +226,7 @@ function Related({ category, page, all }: { category: CategoryKey; page: PageCon
 
 /* ---------- Page ---------- */
 
-export function PageView({ category, page }: { category: CategoryKey; page: PageContent }) {
+export function PageView({ category, page, afterHero }: { category: CategoryKey; page: PageContent; afterHero?: React.ReactNode }) {
   const all = pagesIn(category);
   const isHub = page.slug === "overview";
   const cat = CATEGORIES.find((c) => c.key === category)!;
@@ -272,7 +272,8 @@ export function PageView({ category, page }: { category: CategoryKey; page: Page
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Hero category={category} page={page} />
-      <div className={`mx-auto px-4 py-8 sm:px-6 sm:py-12 lg:px-8 max-w-7xl`}>
+      {afterHero}
+      <div className="container-x py-8 sm:py-12">
         <div className={withToc ? "grid gap-10 lg:grid-cols-[220px_1fr]" : ""}>
           {withToc && (
             <nav aria-label="On This Page" className="hidden lg:block">

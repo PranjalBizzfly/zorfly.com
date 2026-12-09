@@ -76,7 +76,7 @@ export function Footer() {
   const featured: Col = {
     title: "Featured Pages",
     links: [
-      { label: "Platform Tour", href: "/zorfly" },
+      { label: "Landing Page", href: "/zorfly" },
       { label: "Fair Price Guarantee", href: "/pricing-and-plans/fair-price-guarantee" },
       { label: "Explore All Pages", href: EXPLORE_ALL_HREF },
     ],

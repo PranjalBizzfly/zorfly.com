@@ -10,10 +10,9 @@ import { TypedText } from "@/components/TypedText";
 import { ProductTour } from "@/components/ProductTour";
 import { StatsBand, type StatItem } from "@/components/StatsBand";
 import { HeroScene } from "@/components/HeroScene";
+import { ReportCard } from "@/components/ReportCard";
 import "./home-3d.css";
 import { navLinkTo } from "@/lib/nav";
-import { CATEGORIES } from "@/content/categories";
-import { pagesIn } from "@/lib/site";
 import { toTitleCase } from "@/lib/text";
 import { APP_LOGIN_URL, SITE_URL } from "@/lib/site";
 
@@ -147,13 +146,13 @@ export default function Home() {
 
       {/* 2. Counters (verified facts only) */}
       <section data-fx="flip" className="stats-wash">
-        <div className="container-x py-12">
+        <div className="container-x py-8">
           <StatsBand stats={STATS} />
         </div>
       </section>
 
       {/* 2b. Before / after */}
-      <section className="container-x sec">
+      <section data-fx="slideR" className="container-x sec">
         <div className="mb-10 max-w-2xl">
           <Pill>The Problem</Pill>
           <h2 className="sec-title mt-4">Measuring Attention To Detail, <span className="sec-accent">Done Properly</span></h2>
@@ -305,15 +304,7 @@ export default function Home() {
               <Link href={R("/reporting")} className="btn-outline">Explore Reporting <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </p>
           </div>
-          <div className="mk-card" style={{ width: "min(100%, 30rem)", marginInline: "auto" }}>
-            <div className="mk-head"><BarChart3 className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" /> Assessment Overview <span className="mk-badge ml-auto">Illustrative</span></div>
-            <div className="mk-bars grid h-28 grid-flow-col items-end gap-2" aria-hidden="true">
-              {[35, 55, 45, 72, 60, 82, 68].map((h, i) => (
-                <i key={i} style={{ height: `${h}%`, "--d": `${0.05 * i}s`, background: "var(--grad)", borderRadius: 6 } as React.CSSProperties} />
-              ))}
-            </div>
-            <p className="text-center text-xs text-[var(--ink-mute)]">Illustrative example. No real data.</p>
-          </div>
+          <ReportCard />
         </div>
       </section>
 
@@ -364,7 +355,7 @@ export default function Home() {
       </section>
 
       {/* 10b. Who it is for */}
-      <section className="container-x sec">
+      <section data-fx="zoom" className="container-x sec">
         <div className="mb-10 max-w-2xl">
           <Pill>Who It Is For</Pill>
           <h2 className="sec-title mt-4">Made For The People <span className="sec-accent">Who Run Assessment</span></h2>
@@ -375,29 +366,6 @@ export default function Home() {
               <span className="ic-tile"><a.icon className="h-5 w-5" aria-hidden="true" /></span>
               <h3 className="mt-5 text-lg font-extrabold">{a.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--ink-mute)]">{a.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* 10c. Explore every section */}
-      <section className="container-x sec">
-        <div className="mb-10 max-w-2xl">
-          <Pill>Explore Zorfly</Pill>
-          <h2 className="sec-title mt-4">Every Section, <span className="sec-accent">One Click Away</span></h2>
-          <p className="sec-lead mt-4">Browse the full guide to the platform, section by section.</p>
-        </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {CATEGORIES.map((c) => (
-            <li key={c.key}>
-              <Link href={`/${c.slug}`} className="ba-cat">
-                <span className="ba-cat-n">{pagesIn(c.key).length}<small>Pages</small></span>
-                <span className="min-w-0">
-                  <b className="block font-extrabold">{c.name}</b>
-                  <span className="mt-1 block text-[.82rem] leading-snug text-[var(--ink-mute)]">{c.description}</span>
-                </span>
-                <ArrowRight className="ba-cat-ar h-4 w-4" aria-hidden="true" />
-              </Link>
             </li>
           ))}
         </ul>

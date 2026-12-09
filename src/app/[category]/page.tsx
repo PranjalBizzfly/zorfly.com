@@ -5,6 +5,7 @@ import { getPage } from "@/lib/site";
 import { buildMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { PageView } from "@/components/PageView";
+import { ContactForm } from "@/components/ContactForm";
 
 export const dynamicParams = false;
 
@@ -26,9 +27,19 @@ export default async function CategoryHub({ params }: { params: Promise<{ catego
   const key = CATEGORY_BY_SLUG[category].key;
   return (
     <>
-      <PageView category={key} page={entry.page} />
+      <PageView
+        category={key}
+        page={entry.page}
+        afterHero={
+          key === "contact" ? (
+            <div id="contact-form" className="mx-auto max-w-3xl scroll-mt-24 px-4 py-8 sm:px-6">
+              <ContactForm kind="contact" />
+            </div>
+          ) : undefined
+        }
+      />
       {key === "pricing" && (
-        <div className="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
+        <div className="container-x pb-8">
           <Link href="/pricing-and-plans/fair-price-guarantee" className="block rounded-2xl border border-black/10 bg-surface p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-300">
             <h2 className="text-lg font-semibold">Fair Price Guarantee (Draft)</h2>
             <p className="mt-1 text-sm text-fg/70">See how country-based pricing is planned, using GDP per capita, and find your country. →</p>

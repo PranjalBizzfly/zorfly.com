@@ -3,8 +3,10 @@
 @import "./jupiter.css";
 @import "./depth.css";
 @import "./home-sections.css";
+@import "./home-premium.css";
 @import "../components/stats-band.css";
 @import "./footer-recognition.css";
+@import "./explore.css";
 @import "../components/hero-scene.css";
 
 /* `dark:` follows the .dark class on <html> (set by the toggle / system preference script), not the OS media query directly. */
@@ -264,3 +266,6 @@ html { text-rendering: optimizeLegibility; -webkit-text-size-adjust: 100%; }
 .hs-live, .hs-tile em, .hs-tile span,
 .fx-recog-txt small, .site-footer .fx-recog-txt small,
 .rc-platforms-txt small, .ba-cat-n small { font-size: max(.75rem, 12px); }
+
+/* Country flag images (flag-icons) in the phone field */
+.flag-ico{flex:none;font-size:1.15rem;border-radius:3px;box-shadow:0 0 0 1px rgb(0 0 0/.14),0 1px 2px rgb(0 0 0/.15)}

@@ -1,0 +1,8 @@
+.verify-mine
+.next
+node_modules
+.scratch
+tmp-*
+.dev.log
+data/*.sqlite*
+.env*
