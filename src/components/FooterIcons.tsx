@@ -36,7 +36,7 @@ export function SocialIcons() {
   return (
     <ul className="foot-social">
       {SOCIAL_LINKS.map((s) => (
-        <li key={s.label}>
+        <li key={s.label} data-net={s.label.toLowerCase().replace(/[^a-z]/g, "")}>
           <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Zorfly on ${s.label}`}>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d={s.path} />

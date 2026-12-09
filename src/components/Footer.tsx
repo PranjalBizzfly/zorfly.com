@@ -7,7 +7,7 @@ import { buildFooter, type FooterCategoryBlock, type FooterEntry } from "@/lib/f
 import { EXPLORE_ALL_HREF } from "@/lib/explore";
 import { routeFor } from "@/lib/routes";
 
-type Col = { title: string; href?: string; external?: boolean; links: FooterEntry[]; count?: number };
+type Col = { title: string; href?: string; external?: boolean; links: FooterEntry[]; count?: number; cont?: boolean };
 
 /** Capability cards in the brand column. Each one links to the section that covers it. */
 const FEATURE_CARDS = [
@@ -27,21 +27,36 @@ const WHY_POINTS = [
 
 const toCol = (b: FooterCategoryBlock): Col => ({ title: b.hub.label, href: b.hub.href, links: b.links, count: b.count });
 
-/** Stacks the groups into balanced columns (each group goes under the shortest column), so there are no gaps. */
+/**
+ * Stacks the groups into balanced columns (each goes under the shortest column). A group much taller than the
+ * average column is split into several parts first, so one long list cannot leave the other columns empty.
+ */
 function packColumns(cols: Col[], n: number): Col[][] {
+  const weight = (c: Col) => c.links.length + 3;
+  const avg = cols.reduce((t, c) => t + weight(c), 0) / n;
+  const parts: Col[] = [];
+  for (const c of cols) {
+    const k = Math.min(n, Math.max(1, Math.round(weight(c) / avg)));
+    if (k === 1 || c.links.length < 6) { parts.push(c); continue; }
+    const size = Math.ceil(c.links.length / k);
+    for (let i = 0; i < k; i++) {
+      const links = c.links.slice(i * size, (i + 1) * size);
+      if (links.length) parts.push({ ...c, links, cont: i > 0, count: undefined });
+    }
+  }
   const out: Col[][] = Array.from({ length: n }, () => []);
   const h = new Array<number>(n).fill(0);
-  for (const c of cols) {
+  for (const c of parts) {
     const i = h.indexOf(Math.min(...h));
     out[i].push(c);
-    h[i] += c.links.length + 3;
+    h[i] += c.links.length + (c.cont ? 0 : 3);
   }
   return out;
 }
 
 function Column({ c }: { c: Col }) {
   return (
-    <nav className="foot-col" aria-label={c.title}>
+    <nav className={`foot-col${c.cont ? " foot-cont" : ""}`} aria-label={c.title} data-group={c.title}>
       <details className="foot-acc" open>
       <summary className="foot-acc-sum">
         <h2>{c.href ? <Link href={c.href}>{c.title}</Link> : c.title}</h2>
@@ -177,7 +192,7 @@ export function Footer() {
           {packColumns([...mainCols, ...subCols], 5).map((col, i) => (
             <div key={i} className="foot-new-col">
               {col.map((c) => (
-                <Column key={c.title} c={c} />
+                <Column key={`${c.title}-${c.cont ? "b" : "a"}-${c.links[0]?.href}`} c={c} />
               ))}
             </div>
           ))}

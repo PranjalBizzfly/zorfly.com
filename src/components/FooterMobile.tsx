@@ -14,8 +14,16 @@ export function FooterAccordions() {
   useEffect(() => {
     const mq = window.matchMedia(DESKTOP);
     const all = () => document.querySelectorAll<HTMLDetailsElement>(".site-footer details.foot-acc");
-    const sync = () => all().forEach((d) => { d.open = mq.matches; });
+    const follow = () => {
+      document.querySelectorAll<HTMLElement>(".site-footer .foot-cont").forEach((el) => {
+        const head = Array.from(document.querySelectorAll<HTMLElement>(".site-footer nav[data-group]")).find((n) => n.dataset.group === el.dataset.group && !n.classList.contains("foot-cont"));
+        const open = head?.querySelector<HTMLDetailsElement>("details")?.open ?? true;
+        el.style.display = mq.matches || open ? "" : "none";
+      });
+    };
+    const sync = () => { all().forEach((d) => { d.open = mq.matches || Boolean(d.closest(".foot-cont")); }); follow(); };
     sync();
+    document.addEventListener("toggle", follow, true);
     mq.addEventListener("change", sync);
     const onClick = (e: MouseEvent) => {
       if (!mq.matches) return;
@@ -26,6 +34,7 @@ export function FooterAccordions() {
     return () => {
       mq.removeEventListener("change", sync);
       document.removeEventListener("click", onClick);
+      document.removeEventListener("toggle", follow, true);
     };
   }, []);
   return null;
