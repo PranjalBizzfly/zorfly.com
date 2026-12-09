@@ -1,0 +1,16 @@
+/* Home: before/after, audience and section directory */
+.ba-card,.ba-aud,.ba-cat{border:1px solid var(--line);background:var(--surface);border-radius:1.4rem}
+.ba-card{display:flex;flex-direction:column;gap:14px;padding:1.6rem;height:100%}
+.ba-card p{margin:0;padding:12px 14px;border-radius:14px;font-size:.92rem;line-height:1.5}
+.ba-card p b{display:block;margin-bottom:4px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.ba-before{background:var(--bg-alt);color:var(--ink-mute)}
+.ba-before b{color:var(--ink-mute)}
+.ba-after{background:var(--brand-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);font-weight:600}
+.ba-after b{color:var(--brand-strong)}
+.ba-aud{padding:1.6rem;position:relative;overflow:hidden}
+.ba-cat{display:flex;align-items:center;gap:14px;padding:16px 18px;height:100%;color:var(--ink)}
+.ba-card:hover,.ba-aud:hover,.ba-cat:hover{border-color:var(--brand)}
+.ba-cat-n{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--grad);color:var(--on-brand);font:800 1.3rem/1 var(--font-manrope),system-ui,sans-serif;box-shadow:0 10px 18px -8px var(--brand)}
+.ba-cat-n small{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.ba-cat-ar{margin-left:auto;flex:none;color:var(--brand-strong);transition:transform .25s}
+.ba-cat:hover .ba-cat-ar{transform:translateX(4px)}

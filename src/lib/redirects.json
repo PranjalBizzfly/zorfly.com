@@ -1,0 +1,1098 @@
+[
+ {
+  "source": "/company/request-demo",
+  "destination": "/company/request-a-demo"
+ },
+ {
+  "source": "/assessment-platform/assessment-lifecycle-states",
+  "destination": "/assessment-platform/assessment-lifecycle-and-states"
+ },
+ {
+  "source": "/assessment-platform/assessment-instructions-for-takers",
+  "destination": "/assessment-platform/instructions-for-takers"
+ },
+ {
+  "source": "/mistake-finding",
+  "destination": "/mistake-finding-assessments"
+ },
+ {
+  "source": "/mistake-finding/grammar-mistake-assessment",
+  "destination": "/mistake-finding-assessments/grammar-mistake-assessment"
+ },
+ {
+  "source": "/mistake-finding/spelling-mistake-assessment",
+  "destination": "/mistake-finding-assessments/spelling-mistake-assessment"
+ },
+ {
+  "source": "/mistake-finding/formatting-mistake-assessment",
+  "destination": "/mistake-finding-assessments/formatting-mistake-assessment"
+ },
+ {
+  "source": "/mistake-finding/attention-to-detail-assessment",
+  "destination": "/mistake-finding-assessments/attention-to-detail-assessment"
+ },
+ {
+  "source": "/mistake-finding/workplace-error-identification",
+  "destination": "/mistake-finding-assessments/workplace-error-identification"
+ },
+ {
+  "source": "/mistake-finding/image-fault-identification",
+  "destination": "/mistake-finding-assessments/image-fault-identification"
+ },
+ {
+  "source": "/mistake-finding/document-fault-identification",
+  "destination": "/mistake-finding-assessments/document-fault-identification"
+ },
+ {
+  "source": "/mistake-finding/video-fault-identification",
+  "destination": "/mistake-finding-assessments/video-fault-identification"
+ },
+ {
+  "source": "/mistake-finding/practical-mistake-finding-exercises",
+  "destination": "/mistake-finding-assessments/practical-mistake-finding-exercises"
+ },
+ {
+  "source": "/mistake-finding/what-is-a-mistake-finding-test",
+  "destination": "/mistake-finding-assessments/what-is-a-mistake-finding-test"
+ },
+ {
+  "source": "/mistake-finding/why-attention-to-detail-matters",
+  "destination": "/mistake-finding-assessments/why-attention-to-detail-matters"
+ },
+ {
+  "source": "/mistake-finding/how-mistake-finding-questions-are-presented",
+  "destination": "/mistake-finding-assessments/how-questions-are-presented"
+ },
+ {
+  "source": "/mistake-finding/scoring-mistake-finding-tests",
+  "destination": "/mistake-finding-assessments/scoring-mistake-finding-tests"
+ },
+ {
+  "source": "/mistake-finding/mistake-finding-vs-multiple-choice",
+  "destination": "/mistake-finding-assessments/mistake-finding-vs-multiple-choice"
+ },
+ {
+  "source": "/mistake-finding/punctuation-and-capitalisation-errors",
+  "destination": "/mistake-finding-assessments/punctuation-and-capitalisation-errors"
+ },
+ {
+  "source": "/mistake-finding/number-and-data-entry-errors",
+  "destination": "/mistake-finding-assessments/number-and-data-entry-errors"
+ },
+ {
+  "source": "/mistake-finding/email-and-business-writing-errors",
+  "destination": "/mistake-finding-assessments/email-and-business-writing-errors"
+ },
+ {
+  "source": "/mistake-finding/proofreading-skills-assessment",
+  "destination": "/mistake-finding-assessments/proofreading-skills-assessment"
+ },
+ {
+  "source": "/mistake-finding/consistency-errors-assessment",
+  "destination": "/mistake-finding-assessments/consistency-errors-assessment"
+ },
+ {
+  "source": "/mistake-finding/mistake-finding-for-customer-support",
+  "destination": "/mistake-finding-assessments/mistake-finding-for-customer-support"
+ },
+ {
+  "source": "/mistake-finding/mistake-finding-for-content-teams",
+  "destination": "/mistake-finding-assessments/mistake-finding-for-content-teams"
+ },
+ {
+  "source": "/mistake-finding/mistake-finding-for-finance-and-admin",
+  "destination": "/mistake-finding-assessments/mistake-finding-for-finance-and-admin"
+ },
+ {
+  "source": "/mistake-finding/mistake-finding-for-quality-teams",
+  "destination": "/mistake-finding-assessments/mistake-finding-for-quality-teams"
+ },
+ {
+  "source": "/mistake-finding/mistake-finding-for-new-hires",
+  "destination": "/mistake-finding-assessments/mistake-finding-for-new-hires"
+ },
+ {
+  "source": "/mistake-finding/designing-mistake-finding-questions",
+  "destination": "/mistake-finding-assessments/designing-mistake-finding-questions"
+ },
+ {
+  "source": "/mistake-finding/difficulty-levels-in-mistake-finding",
+  "destination": "/mistake-finding-assessments/difficulty-in-mistake-finding"
+ },
+ {
+  "source": "/mistake-finding/review-and-feedback-on-mistakes",
+  "destination": "/mistake-finding-assessments/review-and-feedback-on-mistakes"
+ },
+ {
+  "source": "/mistake-finding/learning-from-mistakes",
+  "destination": "/mistake-finding-assessments/learning-from-mistakes"
+ },
+ {
+  "source": "/mistake-finding/capability-gaps-from-mistake-finding",
+  "destination": "/mistake-finding-assessments/capability-gaps-from-mistake-finding"
+ },
+ {
+  "source": "/mistake-finding/mistake-finding-for-recruitment",
+  "destination": "/mistake-finding-assessments/mistake-finding-for-recruitment"
+ },
+ {
+  "source": "/mistake-finding/proctored-mistake-finding-tests",
+  "destination": "/mistake-finding-assessments/proctored-mistake-finding-tests"
+ },
+ {
+  "source": "/mistake-finding/mistake-finding-reporting",
+  "destination": "/mistake-finding-assessments/mistake-finding-reporting"
+ },
+ {
+  "source": "/mistake-finding/mistake-finding-checklist",
+  "destination": "/mistake-finding-assessments/mistake-finding-checklist"
+ },
+ {
+  "source": "/mistake-finding/mistake-finding-faq",
+  "destination": "/mistake-finding-assessments/mistake-finding-faq"
+ },
+ {
+  "source": "/question-bank-test-builder",
+  "destination": "/question-bank-and-test-builder"
+ },
+ {
+  "source": "/question-bank-test-builder/shared-question-bank",
+  "destination": "/question-bank-and-test-builder/shared-question-bank"
+ },
+ {
+  "source": "/question-bank-test-builder/question-bank-organisation",
+  "destination": "/question-bank-and-test-builder/organising-a-question-bank"
+ },
+ {
+  "source": "/question-bank-test-builder/writing-multiple-choice-questions",
+  "destination": "/question-bank-and-test-builder/writing-multiple-choice-questions"
+ },
+ {
+  "source": "/question-bank-test-builder/writing-image-based-questions",
+  "destination": "/question-bank-and-test-builder/writing-image-based-questions"
+ },
+ {
+  "source": "/question-bank-test-builder/writing-document-based-questions",
+  "destination": "/question-bank-and-test-builder/writing-document-based-questions"
+ },
+ {
+  "source": "/question-bank-test-builder/writing-video-based-questions",
+  "destination": "/question-bank-and-test-builder/writing-video-based-questions"
+ },
+ {
+  "source": "/question-bank-test-builder/question-quality-review",
+  "destination": "/question-bank-and-test-builder/question-quality-review"
+ },
+ {
+  "source": "/question-bank-test-builder/reusing-questions-across-tests",
+  "destination": "/question-bank-and-test-builder/reusing-questions-across-tests"
+ },
+ {
+  "source": "/question-bank-test-builder/test-builder-overview",
+  "destination": "/question-bank-and-test-builder/test-builder-overview"
+ },
+ {
+  "source": "/question-bank-test-builder/building-a-test-step-by-step",
+  "destination": "/question-bank-and-test-builder/building-a-test-step-by-step"
+ },
+ {
+  "source": "/question-bank-test-builder/mixing-question-formats",
+  "destination": "/question-bank-and-test-builder/mixing-question-formats"
+ },
+ {
+  "source": "/question-bank-test-builder/test-structure-planning",
+  "destination": "/question-bank-and-test-builder/test-structure-planning"
+ },
+ {
+  "source": "/question-bank-test-builder/previewing-a-test-before-assigning",
+  "destination": "/question-bank-and-test-builder/previewing-a-test-before-assigning"
+ },
+ {
+  "source": "/question-bank-test-builder/test-builder-for-mistake-finding",
+  "destination": "/question-bank-and-test-builder/test-builder-for-mistake-finding"
+ },
+ {
+  "source": "/question-bank-test-builder/test-builder-for-recruitment",
+  "destination": "/question-bank-and-test-builder/test-builder-for-recruitment"
+ },
+ {
+  "source": "/question-bank-test-builder/test-builder-for-learning-tests",
+  "destination": "/question-bank-and-test-builder/test-builder-for-learning-tests"
+ },
+ {
+  "source": "/question-bank-test-builder/maintaining-a-question-bank",
+  "destination": "/question-bank-and-test-builder/maintaining-a-question-bank"
+ },
+ {
+  "source": "/question-bank-test-builder/question-bank-governance",
+  "destination": "/question-bank-and-test-builder/question-bank-governance"
+ },
+ {
+  "source": "/question-bank-test-builder/question-bank-test-builder-faqs",
+  "destination": "/question-bank-and-test-builder/question-bank-and-test-builder-faqs"
+ },
+ {
+  "source": "/proctoring",
+  "destination": "/proctoring-and-anti-cheating"
+ },
+ {
+  "source": "/proctoring/webcam-proctoring",
+  "destination": "/proctoring-and-anti-cheating/webcam-proctoring"
+ },
+ {
+  "source": "/proctoring/anti-cheating-controls",
+  "destination": "/proctoring-and-anti-cheating/anti-cheating-controls"
+ },
+ {
+  "source": "/proctoring/why-proctoring-matters",
+  "destination": "/proctoring-and-anti-cheating/why-proctoring-matters"
+ },
+ {
+  "source": "/proctoring/proctoring-employee-assessments",
+  "destination": "/proctoring-and-anti-cheating/proctoring-employee-assessments"
+ },
+ {
+  "source": "/proctoring/proctoring-recruitment",
+  "destination": "/proctoring-and-anti-cheating/proctoring-for-recruitment"
+ },
+ {
+  "source": "/proctoring/preparing-candidates-proctored-test",
+  "destination": "/proctoring-and-anti-cheating/preparing-candidates"
+ },
+ {
+  "source": "/proctoring/candidate-privacy-transparency",
+  "destination": "/proctoring-and-anti-cheating/privacy-and-transparency"
+ },
+ {
+  "source": "/proctoring/reviewing-proctored-sessions",
+  "destination": "/proctoring-and-anti-cheating/reviewing-proctored-sessions"
+ },
+ {
+  "source": "/proctoring/proctoring-results-review",
+  "destination": "/proctoring-and-anti-cheating/proctoring-and-results-review"
+ },
+ {
+  "source": "/proctoring/fairness-proctored-assessments",
+  "destination": "/proctoring-and-anti-cheating/fairness-in-proctored-assessments"
+ },
+ {
+  "source": "/proctoring/retakes-and-integrity",
+  "destination": "/proctoring-and-anti-cheating/retakes-and-integrity"
+ },
+ {
+  "source": "/proctoring/anti-cheating-question-design",
+  "destination": "/proctoring-and-anti-cheating/anti-cheating-question-design"
+ },
+ {
+  "source": "/proctoring/proctoring-setup-checklist",
+  "destination": "/proctoring-and-anti-cheating/proctoring-setup-checklist"
+ },
+ {
+  "source": "/proctoring/device-environment-guidance",
+  "destination": "/proctoring-and-anti-cheating/device-and-environment-guidance"
+ },
+ {
+  "source": "/proctoring/proctoring-policy-template-outline",
+  "destination": "/proctoring-and-anti-cheating/proctoring-policy-outline"
+ },
+ {
+  "source": "/proctoring/communicating-proctoring-employees",
+  "destination": "/proctoring-and-anti-cheating/communicating-proctoring-to-employees"
+ },
+ {
+  "source": "/proctoring/proctoring-certifications",
+  "destination": "/proctoring-and-anti-cheating/proctoring-for-certifications"
+ },
+ {
+  "source": "/proctoring/proctoring-scheduled-assessments",
+  "destination": "/proctoring-and-anti-cheating/proctoring-and-scheduled-assessments"
+ },
+ {
+  "source": "/proctoring/proctoring-faqs",
+  "destination": "/proctoring-and-anti-cheating/proctoring-faqs"
+ },
+ {
+  "source": "/learning",
+  "destination": "/learning-and-learning-paths"
+ },
+ {
+  "source": "/learning/learning-material-library",
+  "destination": "/learning-and-learning-paths/learning-material-library"
+ },
+ {
+  "source": "/learning/organising-learning-materials",
+  "destination": "/learning-and-learning-paths/organising-learning-materials"
+ },
+ {
+  "source": "/learning/learning-paths",
+  "destination": "/learning-and-learning-paths/learning-paths"
+ },
+ {
+  "source": "/learning/designing-a-learning-path",
+  "destination": "/learning-and-learning-paths/designing-a-learning-path"
+ },
+ {
+  "source": "/learning/graded-learning-tests",
+  "destination": "/learning-and-learning-paths/graded-learning-tests"
+ },
+ {
+  "source": "/learning/practice-mode",
+  "destination": "/learning-and-learning-paths/practice-mode"
+ },
+ {
+  "source": "/learning/individual-progress-tracking",
+  "destination": "/learning-and-learning-paths/individual-progress-tracking"
+ },
+ {
+  "source": "/learning/capability-gap-identification",
+  "destination": "/learning-and-learning-paths/capability-gap-identification"
+ },
+ {
+  "source": "/learning/targeted-learning-materials",
+  "destination": "/learning-and-learning-paths/targeted-learning-materials"
+ },
+ {
+  "source": "/learning/assessment-to-learning-workflow",
+  "destination": "/learning-and-learning-paths/assessment-to-learning-workflow"
+ },
+ {
+  "source": "/learning/learning-for-new-hires",
+  "destination": "/learning-and-learning-paths/learning-for-new-hires"
+ },
+ {
+  "source": "/learning/learning-for-mistake-finding-skills",
+  "destination": "/learning-and-learning-paths/learning-for-mistake-finding-skills"
+ },
+ {
+  "source": "/learning/learning-after-failed-assessment",
+  "destination": "/learning-and-learning-paths/learning-after-a-failed-assessment"
+ },
+ {
+  "source": "/learning/retakes-after-learning",
+  "destination": "/learning-and-learning-paths/retakes-after-learning"
+ },
+ {
+  "source": "/learning/manager-view-of-learning-progress",
+  "destination": "/learning-and-learning-paths/manager-view-of-learning-progress"
+ },
+ {
+  "source": "/learning/employee-view-of-learning",
+  "destination": "/learning-and-learning-paths/employee-view-of-learning"
+ },
+ {
+  "source": "/learning/learning-and-certifications",
+  "destination": "/learning-and-learning-paths/learning-and-certifications"
+ },
+ {
+  "source": "/learning/learning-and-reporting",
+  "destination": "/learning-and-learning-paths/learning-and-reporting"
+ },
+ {
+  "source": "/learning/building-a-training-programme",
+  "destination": "/learning-and-learning-paths/building-a-training-programme"
+ },
+ {
+  "source": "/learning/keeping-materials-current",
+  "destination": "/learning-and-learning-paths/keeping-materials-current"
+ },
+ {
+  "source": "/learning/measuring-learning-outcomes",
+  "destination": "/learning-and-learning-paths/measuring-learning-outcomes"
+ },
+ {
+  "source": "/learning/learning-path-examples",
+  "destination": "/learning-and-learning-paths/learning-path-examples"
+ },
+ {
+  "source": "/learning/learning-faqs",
+  "destination": "/learning-and-learning-paths/learning-faqs"
+ },
+ {
+  "source": "/learning/learning-getting-started-checklist",
+  "destination": "/learning-and-learning-paths/learning-getting-started-checklist"
+ },
+ {
+  "source": "/recruitment/invite-only-candidate-access",
+  "destination": "/recruitment/invite-only-access"
+ },
+ {
+  "source": "/recruitment/hiring-for-data-entry-and-admin-roles",
+  "destination": "/recruitment/hiring-for-data-entry-and-admin"
+ },
+ {
+  "source": "/recruitment/candidate-to-employee-onboarding",
+  "destination": "/recruitment/from-candidate-to-employee"
+ },
+ {
+  "source": "/reporting",
+  "destination": "/reporting-and-analytics"
+ },
+ {
+  "source": "/reporting/dashboards",
+  "destination": "/reporting-and-analytics/dashboards"
+ },
+ {
+  "source": "/reporting/assessment-analytics",
+  "destination": "/reporting-and-analytics/assessment-analytics"
+ },
+ {
+  "source": "/reporting/employee-assessment-results",
+  "destination": "/reporting-and-analytics/employee-assessment-results"
+ },
+ {
+  "source": "/reporting/candidate-results-reporting",
+  "destination": "/reporting-and-analytics/candidate-results-reporting"
+ },
+ {
+  "source": "/reporting/learning-progress-reports",
+  "destination": "/reporting-and-analytics/learning-progress-reports"
+ },
+ {
+  "source": "/reporting/scheduled-report-emails",
+  "destination": "/reporting-and-analytics/scheduled-report-emails"
+ },
+ {
+  "source": "/reporting/data-exports",
+  "destination": "/reporting-and-analytics/data-exports"
+ },
+ {
+  "source": "/reporting/certificates-reporting",
+  "destination": "/reporting-and-analytics/certificates-reporting"
+ },
+ {
+  "source": "/reporting/performance-reporting",
+  "destination": "/reporting-and-analytics/performance-reporting"
+ },
+ {
+  "source": "/reporting/assessment-reviews-and-reporting",
+  "destination": "/reporting-and-analytics/assessment-reviews-and-reporting"
+ },
+ {
+  "source": "/reporting/reading-results",
+  "destination": "/reporting-and-analytics/reading-results"
+ },
+ {
+  "source": "/reporting/spotting-capability-gaps",
+  "destination": "/reporting-and-analytics/spotting-capability-gaps"
+ },
+ {
+  "source": "/reporting/reporting-for-managers",
+  "destination": "/reporting-and-analytics/reporting-for-managers"
+ },
+ {
+  "source": "/reporting/reporting-for-hr-and-training-leads",
+  "destination": "/reporting-and-analytics/reporting-for-hr-and-training-leads"
+ },
+ {
+  "source": "/reporting/reporting-for-hiring-teams",
+  "destination": "/reporting-and-analytics/reporting-for-hiring-teams"
+ },
+ {
+  "source": "/reporting/building-a-reporting-routine",
+  "destination": "/reporting-and-analytics/building-a-reporting-routine"
+ },
+ {
+  "source": "/reporting/interpreting-results-fairly",
+  "destination": "/reporting-and-analytics/interpreting-results-fairly"
+ },
+ {
+  "source": "/reporting/reporting-and-data-privacy",
+  "destination": "/reporting-and-analytics/reporting-and-data-privacy"
+ },
+ {
+  "source": "/reporting/reporting-faqs",
+  "destination": "/reporting-and-analytics/reporting-faqs"
+ },
+ {
+  "source": "/certifications-scheduling",
+  "destination": "/certifications-and-scheduling"
+ },
+ {
+  "source": "/certifications-scheduling/certifications",
+  "destination": "/certifications-and-scheduling/certifications"
+ },
+ {
+  "source": "/certifications-scheduling/issuing-certificates",
+  "destination": "/certifications-and-scheduling/issuing-certificates"
+ },
+ {
+  "source": "/certifications-scheduling/certificates-and-learning-paths",
+  "destination": "/certifications-and-scheduling/certificates-and-learning-paths"
+ },
+ {
+  "source": "/certifications-scheduling/scheduled-assessments",
+  "destination": "/certifications-and-scheduling/scheduled-assessments"
+ },
+ {
+  "source": "/certifications-scheduling/scheduling-an-assessment-window",
+  "destination": "/certifications-and-scheduling/scheduling-an-assessment-window"
+ },
+ {
+  "source": "/certifications-scheduling/automated-reminders",
+  "destination": "/certifications-and-scheduling/automated-reminders"
+ },
+ {
+  "source": "/certifications-scheduling/reminders-best-practice",
+  "destination": "/certifications-and-scheduling/reminders-best-practice"
+ },
+ {
+  "source": "/certifications-scheduling/annual-reassessment-planning",
+  "destination": "/certifications-and-scheduling/annual-re-assessment-planning"
+ },
+ {
+  "source": "/certifications-scheduling/scheduling-and-certification-faqs",
+  "destination": "/certifications-and-scheduling/scheduling-and-certification-faqs"
+ },
+ {
+  "source": "/master-panel/master-panel-billing-workflow",
+  "destination": "/master-panel/master-panel-and-billing-workflow"
+ },
+ {
+  "source": "/access-control",
+  "destination": "/access-control-and-data-isolation"
+ },
+ {
+  "source": "/access-control/role-based-access",
+  "destination": "/access-control-and-data-isolation/role-based-access"
+ },
+ {
+  "source": "/access-control/permission-based-access",
+  "destination": "/access-control-and-data-isolation/permission-based-access"
+ },
+ {
+  "source": "/access-control/company-workspaces",
+  "destination": "/access-control-and-data-isolation/company-workspaces"
+ },
+ {
+  "source": "/access-control/database-level-tenant-isolation",
+  "destination": "/access-control-and-data-isolation/database-level-tenant-isolation"
+ },
+ {
+  "source": "/access-control/multi-tenant-architecture-explained",
+  "destination": "/access-control-and-data-isolation/multi-tenant-architecture-explained"
+ },
+ {
+  "source": "/access-control/org-charts-and-access",
+  "destination": "/access-control-and-data-isolation/org-charts-and-access"
+ },
+ {
+  "source": "/access-control/designing-roles-for-your-company",
+  "destination": "/access-control-and-data-isolation/designing-roles-for-your-company"
+ },
+ {
+  "source": "/access-control/least-privilege-planning",
+  "destination": "/access-control-and-data-isolation/least-privilege-planning"
+ },
+ {
+  "source": "/access-control/who-sees-what-in-assessments",
+  "destination": "/access-control-and-data-isolation/who-sees-what-in-assessments"
+ },
+ {
+  "source": "/access-control/who-sees-what-in-recruitment",
+  "destination": "/access-control-and-data-isolation/who-sees-what-in-recruitment"
+ },
+ {
+  "source": "/access-control/access-for-platform-operators-vs-companies",
+  "destination": "/access-control-and-data-isolation/platform-operators-vs-companies"
+ },
+ {
+  "source": "/access-control/access-reviews-routine",
+  "destination": "/access-control-and-data-isolation/access-reviews-routine"
+ },
+ {
+  "source": "/access-control/access-control-faqs",
+  "destination": "/access-control-and-data-isolation/access-control-faqs"
+ },
+ {
+  "source": "/access-control/data-isolation-faqs",
+  "destination": "/access-control-and-data-isolation/data-isolation-faqs"
+ },
+ {
+  "source": "/solutions",
+  "destination": "/solutions-and-use-cases"
+ },
+ {
+  "source": "/solutions/employee-training",
+  "destination": "/solutions-and-use-cases/employee-training"
+ },
+ {
+  "source": "/solutions/recruitment",
+  "destination": "/solutions-and-use-cases/recruitment"
+ },
+ {
+  "source": "/solutions/talent-assessment",
+  "destination": "/solutions-and-use-cases/talent-assessment"
+ },
+ {
+  "source": "/solutions/workplace-quality-control",
+  "destination": "/solutions-and-use-cases/workplace-quality-control"
+ },
+ {
+  "source": "/solutions/attention-to-detail-testing",
+  "destination": "/solutions-and-use-cases/attention-to-detail-testing"
+ },
+ {
+  "source": "/solutions/document-review-skills",
+  "destination": "/solutions-and-use-cases/document-review-skills"
+ },
+ {
+  "source": "/solutions/grammar-spelling-assessment-teams",
+  "destination": "/solutions-and-use-cases/grammar-and-spelling-assessment-for-teams"
+ },
+ {
+  "source": "/solutions/organisational-training",
+  "destination": "/solutions-and-use-cases/organisational-training"
+ },
+ {
+  "source": "/solutions/professional-skills-assessment",
+  "destination": "/solutions-and-use-cases/professional-skills-assessment"
+ },
+ {
+  "source": "/solutions/enterprise-talent-management",
+  "destination": "/solutions-and-use-cases/enterprise-talent-management"
+ },
+ {
+  "source": "/solutions/onboarding-new-hires",
+  "destination": "/solutions-and-use-cases/onboarding-new-hires"
+ },
+ {
+  "source": "/solutions/customer-support-quality",
+  "destination": "/solutions-and-use-cases/customer-support-quality"
+ },
+ {
+  "source": "/solutions/content-editorial-teams",
+  "destination": "/solutions-and-use-cases/content-and-editorial-teams"
+ },
+ {
+  "source": "/solutions/finance-admin-accuracy",
+  "destination": "/solutions-and-use-cases/finance-and-admin-accuracy"
+ },
+ {
+  "source": "/solutions/hr-learning-teams",
+  "destination": "/solutions-and-use-cases/hr-and-learning-teams"
+ },
+ {
+  "source": "/solutions/hiring-managers",
+  "destination": "/solutions-and-use-cases/hiring-managers"
+ },
+ {
+  "source": "/solutions/training-managers",
+  "destination": "/solutions-and-use-cases/training-managers"
+ },
+ {
+  "source": "/solutions/document-checking-skills",
+  "destination": "/solutions-and-use-cases/document-checking-skills"
+ },
+ {
+  "source": "/solutions/multi-company-groups",
+  "destination": "/solutions-and-use-cases/multi-company-groups"
+ },
+ {
+  "source": "/resources",
+  "destination": "/guides-and-resources"
+ },
+ {
+  "source": "/resources/guide-to-mistake-finding-assessments",
+  "destination": "/guides-and-resources/guide-to-mistake-finding-assessments"
+ },
+ {
+  "source": "/resources/run-your-first-assessment",
+  "destination": "/guides-and-resources/run-your-first-assessment"
+ },
+ {
+  "source": "/resources/build-a-question-bank",
+  "destination": "/guides-and-resources/build-a-question-bank"
+ },
+ {
+  "source": "/resources/write-mistake-finding-questions",
+  "destination": "/guides-and-resources/write-mistake-finding-questions"
+ },
+ {
+  "source": "/resources/run-a-proctored-assessment",
+  "destination": "/guides-and-resources/run-a-proctored-assessment"
+ },
+ {
+  "source": "/resources/design-a-learning-path",
+  "destination": "/guides-and-resources/design-a-learning-path"
+ },
+ {
+  "source": "/resources/run-a-recruitment-drive",
+  "destination": "/guides-and-resources/run-a-recruitment-drive"
+ },
+ {
+  "source": "/resources/read-assessment-results",
+  "destination": "/guides-and-resources/read-assessment-results"
+ },
+ {
+  "source": "/resources/close-capability-gaps",
+  "destination": "/guides-and-resources/close-capability-gaps"
+ },
+ {
+  "source": "/resources/prepare-employees-for-assessments",
+  "destination": "/guides-and-resources/prepare-employees-for-assessments"
+ },
+ {
+  "source": "/resources/prepare-candidates",
+  "destination": "/guides-and-resources/prepare-candidates"
+ },
+ {
+  "source": "/resources/assessment-glossary",
+  "destination": "/guides-and-resources/assessment-terminology-glossary"
+ },
+ {
+  "source": "/resources/learning-glossary",
+  "destination": "/guides-and-resources/learning-terminology-glossary"
+ },
+ {
+  "source": "/resources/platform-glossary",
+  "destination": "/guides-and-resources/platform-terminology-glossary"
+ },
+ {
+  "source": "/resources/tutorial-org-chart-to-assignment",
+  "destination": "/guides-and-resources/tutorial-org-chart-to-assignment"
+ },
+ {
+  "source": "/resources/tutorial-assessment-to-learning",
+  "destination": "/guides-and-resources/tutorial-assessment-to-learning"
+ },
+ {
+  "source": "/resources/tutorial-results-to-report",
+  "destination": "/guides-and-resources/tutorial-results-to-report"
+ },
+ {
+  "source": "/resources/checklists-library",
+  "destination": "/guides-and-resources/checklists-library"
+ },
+ {
+  "source": "/resources/resource-faqs",
+  "destination": "/guides-and-resources/resource-faqs"
+ },
+ {
+  "source": "/support",
+  "destination": "/faqs-and-support"
+ },
+ {
+  "source": "/support/general-faqs",
+  "destination": "/faqs-and-support/general-faqs"
+ },
+ {
+  "source": "/support/assessment-faqs",
+  "destination": "/faqs-and-support/assessment-faqs"
+ },
+ {
+  "source": "/support/learning-faqs",
+  "destination": "/faqs-and-support/learning-faqs"
+ },
+ {
+  "source": "/support/recruitment-faqs",
+  "destination": "/faqs-and-support/recruitment-faqs"
+ },
+ {
+  "source": "/support/platform-and-master-panel-faqs",
+  "destination": "/faqs-and-support/platform-and-master-panel-faqs"
+ },
+ {
+  "source": "/support/account-and-sign-in-help",
+  "destination": "/faqs-and-support/account-and-sign-in-help"
+ },
+ {
+  "source": "/support/contacting-support",
+  "destination": "/faqs-and-support/contacting-support"
+ },
+ {
+  "source": "/support/reporting-an-issue",
+  "destination": "/faqs-and-support/reporting-an-issue"
+ },
+ {
+  "source": "/support/feedback-and-suggestions",
+  "destination": "/faqs-and-support/feedback-and-suggestions"
+ },
+ {
+  "source": "/pricing",
+  "destination": "/pricing-and-plans"
+ },
+ {
+  "source": "/pricing/plans-and-tenants",
+  "destination": "/pricing-and-plans/plans-and-tenants"
+ },
+ {
+  "source": "/pricing/billing-management",
+  "destination": "/pricing-and-plans/billing-management"
+ },
+ {
+  "source": "/pricing/choosing-a-plan",
+  "destination": "/pricing-and-plans/choosing-a-plan"
+ },
+ {
+  "source": "/pricing/pricing-faq",
+  "destination": "/pricing-and-plans/pricing-faq"
+ },
+ {
+  "source": "/legal",
+  "destination": "/legal-and-policies"
+ },
+ {
+  "source": "/legal/privacy-policy",
+  "destination": "/legal-and-policies/privacy-policy"
+ },
+ {
+  "source": "/legal/terms-of-use",
+  "destination": "/legal-and-policies/terms-of-use"
+ },
+ {
+  "source": "/legal/cookie-policy",
+  "destination": "/legal-and-policies/cookie-policy"
+ },
+ {
+  "source": "/legal/accessibility-statement",
+  "destination": "/legal-and-policies/accessibility-statement"
+ },
+ {
+  "source": "/about",
+  "destination": "/about-zorfly"
+ },
+ {
+  "source": "/about/our-story",
+  "destination": "/about-zorfly/our-story"
+ },
+ {
+  "source": "/about/mission-vision",
+  "destination": "/about-zorfly/mission-and-vision"
+ },
+ {
+  "source": "/about/values",
+  "destination": "/about-zorfly/values"
+ },
+ {
+  "source": "/about/leadership",
+  "destination": "/about-zorfly/leadership"
+ },
+ {
+  "source": "/about/team",
+  "destination": "/about-zorfly/team"
+ },
+ {
+  "source": "/about/locations",
+  "destination": "/about-zorfly/locations"
+ },
+ {
+  "source": "/about/awards",
+  "destination": "/about-zorfly/awards"
+ },
+ {
+  "source": "/vendors/requirements",
+  "destination": "/vendors/vendor-requirements"
+ },
+ {
+  "source": "/vendors/policies",
+  "destination": "/vendors/vendor-policies"
+ },
+ {
+  "source": "/affiliates/join",
+  "destination": "/affiliates/join-as-an-affiliate"
+ },
+ {
+  "source": "/affiliates/terms",
+  "destination": "/affiliates/affiliate-terms"
+ },
+ {
+  "source": "/csr",
+  "destination": "/corporate-social-responsibility"
+ },
+ {
+  "source": "/trust",
+  "destination": "/trust-and-security"
+ },
+ {
+  "source": "/trust/security",
+  "destination": "/trust-and-security/security"
+ },
+ {
+  "source": "/trust/privacy",
+  "destination": "/trust-and-security/privacy"
+ },
+ {
+  "source": "/trust/compliance",
+  "destination": "/trust-and-security/compliance"
+ },
+ {
+  "source": "/trust/certifications",
+  "destination": "/trust-and-security/certifications"
+ },
+ {
+  "source": "/trust/responsible-disclosure",
+  "destination": "/trust-and-security/responsible-disclosure"
+ },
+ {
+  "source": "/speak-up/anonymous-report",
+  "destination": "/speak-up/anonymous-reports"
+ },
+ {
+  "source": "/speak-up/ethics",
+  "destination": "/speak-up/ethics-concerns"
+ },
+ {
+  "source": "/speak-up/workplace",
+  "destination": "/speak-up/workplace-conduct"
+ },
+ {
+  "source": "/speak-up/whistleblower",
+  "destination": "/speak-up/whistleblowing"
+ },
+ {
+  "source": "/support/faq",
+  "destination": "/faqs-and-support/quick-answers"
+ },
+ {
+  "source": "/support/help-centre",
+  "destination": "/faqs-and-support/find-help"
+ },
+ {
+  "source": "/support/contact",
+  "destination": "/faqs-and-support/support-routes"
+ },
+ {
+  "source": "/contact/sales",
+  "destination": "/contact/sales-enquiries"
+ },
+ {
+  "source": "/contact/media",
+  "destination": "/contact/media-enquiries"
+ },
+ {
+  "source": "/contact/partners",
+  "destination": "/contact/partnership-enquiries"
+ },
+ {
+  "source": "/legal/notices",
+  "destination": "/legal-and-policies/legal-notices"
+ },
+ {
+  "source": "/legal/disclaimer",
+  "destination": "/legal-and-policies/disclaimer"
+ },
+ {
+  "source": "/legal/licenses",
+  "destination": "/legal-and-policies/software-licences"
+ },
+ {
+  "source": "/legal/dpa",
+  "destination": "/legal-and-policies/data-processing-agreement"
+ },
+ {
+  "source": "/deals",
+  "destination": "/deals-and-campaigns"
+ },
+ {
+  "source": "/deals/black-friday",
+  "destination": "/deals-and-campaigns/black-friday"
+ },
+ {
+  "source": "/deals/cyber-monday",
+  "destination": "/deals-and-campaigns/cyber-monday"
+ },
+ {
+  "source": "/deals/11-11-singles-day",
+  "destination": "/deals-and-campaigns/11-11-singles-day"
+ },
+ {
+  "source": "/deals/christmas",
+  "destination": "/deals-and-campaigns/christmas"
+ },
+ {
+  "source": "/deals/new-year",
+  "destination": "/deals-and-campaigns/new-year"
+ },
+ {
+  "source": "/deals/boxing-day",
+  "destination": "/deals-and-campaigns/boxing-day"
+ },
+ {
+  "source": "/deals/year-end-clearance",
+  "destination": "/deals-and-campaigns/year-end-clearance"
+ },
+ {
+  "source": "/deals/easter",
+  "destination": "/deals-and-campaigns/easter"
+ },
+ {
+  "source": "/deals/valentines-day",
+  "destination": "/deals-and-campaigns/valentines-day"
+ },
+ {
+  "source": "/deals/summer-sale",
+  "destination": "/deals-and-campaigns/summer-sale"
+ },
+ {
+  "source": "/deals/back-to-business",
+  "destination": "/deals-and-campaigns/back-to-business"
+ },
+ {
+  "source": "/deals/spring-sale",
+  "destination": "/deals-and-campaigns/spring-sale"
+ },
+ {
+  "source": "/deals/anniversary",
+  "destination": "/deals-and-campaigns/anniversary-offers"
+ },
+ {
+  "source": "/deals/founders-day",
+  "destination": "/deals-and-campaigns/founders-day"
+ },
+ {
+  "source": "/deals/flash-sale",
+  "destination": "/deals-and-campaigns/flash-sale"
+ },
+ {
+  "source": "/deals/lifetime-deal",
+  "destination": "/deals-and-campaigns/lifetime-deal"
+ },
+ {
+  "source": "/deals/startup-small-business",
+  "destination": "/deals-and-campaigns/startups-and-small-business"
+ },
+ {
+  "source": "/deals/world-productivity-day",
+  "destination": "/deals-and-campaigns/world-productivity-day"
+ },
+ {
+  "source": "/deals/halloween",
+  "destination": "/deals-and-campaigns/halloween"
+ },
+ {
+  "source": "/deals/secret-deal",
+  "destination": "/deals-and-campaigns/secret-deal"
+ },
+ {
+  "source": "/legal/terms",
+  "destination": "/legal-and-policies/terms-of-use"
+ },
+ {
+  "source": "/legal/privacy",
+  "destination": "/legal-and-policies/privacy-policy"
+ },
+ {
+  "source": "/legal/cookies",
+  "destination": "/legal-and-policies/cookie-policy"
+ },
+ {
+  "source": "/legal/accessibility",
+  "destination": "/legal-and-policies/accessibility-statement"
+ },
+ {
+  "source": "/recognition",
+  "destination": "/about-zorfly/awards"
+ },
+ {
+  "source": "/company/recognition",
+  "destination": "/about-zorfly/awards"
+ },
+ {
+  "source": "/pricing/fair-price-guarantee",
+  "destination": "/pricing-and-plans/fair-price-guarantee"
+ },
+ {
+  "source": "/pricing/fair-price",
+  "destination": "/pricing-and-plans/fair-price-guarantee"
+ }
+]

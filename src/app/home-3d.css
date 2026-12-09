@@ -1,0 +1,41 @@
+/* Home page: every section enters with its own 3D move. The final pose keeps the scroll lean (--sx) set by DepthFx. */
+.d-sec[data-fx] { transform-origin: 50% 50%; transition: transform .95s cubic-bezier(.2,.8,.2,1), opacity .8s ease, filter .8s ease; }
+.d-sec.d-in[data-fx] { transform: perspective(1300px) rotateX(var(--sx)); filter: none; }
+.d-sec[data-fx="flip"]   { transform-origin: 50% 100%; transform: perspective(1300px) rotateX(-75deg) translateY(40px); }
+.d-sec[data-fx="slideL"] { transform: perspective(1300px) translateX(-14%) rotateY(28deg); }
+.d-sec[data-fx="zoom"]   { transform: perspective(1300px) translateZ(-420px) scale(.9); filter: blur(6px); }
+.d-sec[data-fx="slideR"] { transform: perspective(1300px) translateX(14%) rotateY(-28deg); }
+.d-sec[data-fx="swing"]  { transform-origin: 0 0; transform: perspective(1300px) rotateZ(-5deg) rotateY(22deg) translateY(50px); }
+.d-sec[data-fx="fold"]   { transform-origin: 50% 0; transform: perspective(1300px) rotateX(70deg); }
+.d-sec[data-fx="drop"]   { transform: perspective(1300px) translateY(-70px) translateZ(220px) scale(1.06) rotateX(-12deg); filter: blur(4px); }
+.d-sec[data-fx="spin"]   { transform: perspective(1300px) rotateY(88deg); }
+.d-sec[data-fx="skew"]   { transform: perspective(1300px) translateY(80px) skewY(5deg) rotateX(14deg); }
+.d-sec[data-fx="pop"]    { transform: perspective(1300px) scale(.7) translateZ(-200px); }
+.d-sec[data-fx="pop"].d-in { transition-timing-function: cubic-bezier(.34,1.56,.64,1); }
+
+/* Items inside each section also arrive differently, staggered. */
+@keyframes fx-up { from { opacity: 0; transform: translateY(34px) rotateX(35deg); } }
+@keyframes fx-left { from { opacity: 0; transform: translateX(-40px) rotateY(30deg); } }
+@keyframes fx-right { from { opacity: 0; transform: translateX(40px) rotateY(-30deg); } }
+@keyframes fx-zoom { from { opacity: 0; transform: scale(.6) translateZ(-120px); } }
+@keyframes fx-flip { from { opacity: 0; transform: rotateY(90deg); } }
+.d-sec.d-in[data-fx] :is(ul, ol) > li { animation: var(--kid, fx-up) .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--k, 0) * 90ms + 250ms); }
+.d-sec[data-fx="flip"], .d-sec[data-fx="fold"] { --kid: fx-up; }
+.d-sec[data-fx="slideL"], .d-sec[data-fx="swing"] { --kid: fx-left; }
+.d-sec[data-fx="slideR"], .d-sec[data-fx="skew"] { --kid: fx-right; }
+.d-sec[data-fx="zoom"], .d-sec[data-fx="drop"], .d-sec[data-fx="pop"] { --kid: fx-zoom; }
+.d-sec[data-fx="spin"] { --kid: fx-flip; }
+.d-sec[data-fx] :is(ul, ol) > li:nth-child(1) { --k: 0; }
+.d-sec[data-fx] :is(ul, ol) > li:nth-child(2) { --k: 1; }
+.d-sec[data-fx] :is(ul, ol) > li:nth-child(3) { --k: 2; }
+.d-sec[data-fx] :is(ul, ol) > li:nth-child(4) { --k: 3; }
+.d-sec[data-fx] :is(ul, ol) > li:nth-child(5) { --k: 4; }
+.d-sec[data-fx] :is(ul, ol) > li:nth-child(n+6) { --k: 5; }
+
+@media (max-width: 640px) {
+  .d-sec[data-fx="slideL"], .d-sec[data-fx="slideR"], .d-sec[data-fx="swing"] { transform: perspective(1300px) translateY(50px) rotateX(15deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .d-sec[data-fx], .d-sec.d-in[data-fx] { transform: none !important; filter: none !important; transition: none; }
+  .d-sec.d-in[data-fx] :is(ul, ol) > li { animation: none; }
+}

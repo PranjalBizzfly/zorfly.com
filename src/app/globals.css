@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "./jupiter-tokens.css";
+@import "./jupiter.css";
+@import "./depth.css";
+@import "./home-sections.css";
+@import "../components/stats-band.css";
+@import "./footer-recognition.css";
+@import "../components/hero-scene.css";
+
+/* `dark:` follows the .dark class on <html> (set by the toggle / system preference script), not the OS media query directly. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Zorfly theme.
+  Brand ramp is anchored on the logo tile (brand-400, the mint-teal "Z" tile) and the deep
+  teal/green panel from the sign-in screen (brand-700 to brand-950). Surfaces are tinted from the
+  same hue so the logo sits naturally on both themes.
+
+  Semantic tokens below switch with the `.dark` class on <html>.
+*/
+
+:root {
+  --c-canvas: var(--bg);
+  --c-surface: var(--surface);
+  --c-fg: var(--ink);
+  --c-head: var(--ink);
+  --c-link: var(--brand);
+  --c-link-hover: var(--brand-strong);
+  --c-tint: var(--brand-soft);
+  --c-tint2: color-mix(in srgb, var(--brand) 16%, var(--surface));
+  --c-tintline: color-mix(in srgb, var(--brand) 32%, var(--line));
+  --c-black: #0b2a27; /* border-black/10 etc. become teal-tinted hairlines */
+  --c-footer: var(--night);
+  --c-shadow: 0 1px 2px rgba(11, 42, 39, 0.05), 0 8px 24px -12px rgba(11, 42, 39, 0.12);
+  --grid-line: rgba(15, 63, 59, 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --c-canvas: var(--bg);
+  --c-surface: var(--surface);
+  --c-fg: var(--ink);
+  --c-head: var(--ink);
+  --c-link: var(--brand);
+  --c-link-hover: var(--brand-strong);
+  --c-tint: var(--brand-soft);
+  --c-tint2: color-mix(in srgb, var(--brand) 16%, var(--surface));
+  --c-tintline: color-mix(in srgb, var(--brand) 32%, var(--line));
+  --c-black: #ffffff; /* hairlines become white at low alpha */
+  --c-footer: var(--night);
+  --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -14px rgba(0, 0, 0, 0.7);
+  --grid-line: rgba(111, 220, 202, 0.07);
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* Brand ramp (fixed, used for dark hero panels, buttons and the logo) */
+  --color-brand-50: #ecfdf9;
+  --color-brand-100: #d0f7ef;
+  --color-brand-200: #a3ede0;
+  --color-brand-300: #6fdcca;
+  --color-brand-400: #3cc5b0;
+  --color-brand-500: #26b29e;
+  --color-brand-600: #1b8f80;
+  --color-brand-700: #17736a;
+  --color-brand-800: #145b55;
+  --color-brand-900: #0f3f3b;
+  --color-brand-950: #0a2a28;
+
+  /* Fixed dark ink, used for always-dark sections */
+  --color-ink: #0b1a1b;
+
+  /* Semantic, theme-aware */
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-fg: var(--c-fg);
+  --color-head: var(--c-head);
+  --color-link: var(--c-link);
+  --color-link-hover: var(--c-link-hover);
+  --color-tint: var(--c-tint);
+  --color-tint2: var(--c-tint2);
+  --color-tintline: var(--c-tintline);
+  --color-footer: var(--c-footer);
+  --color-black: var(--c-black);
+
+  --shadow-card: var(--c-shadow);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--c-canvas);
+  color: var(--c-fg);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background: var(--color-brand-300);
+  color: #062321;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 2px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Dark panels on a dark page need an edge so they read as a layer */
+.dark .hero-edge {
+  box-shadow: inset 0 -1px 0 rgba(111, 220, 202, 0.12);
+}
+
+/* Theme toggle icons */
+.dark .only-light {
+  display: none;
+}
+html:not(.dark) .only-dark {
+  display: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+/* Typing effect (TypedText): full text is always in the HTML, only the fade-in is staggered. */
+.tt-w { display: inline-block; white-space: nowrap; }
+.tt-c { animation: tt-in 1ms linear both; }
+.tt-wait .tt-c { animation: none; opacity: 0; }
+@keyframes tt-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tt-c { animation: none; } .tt-wait .tt-c { opacity: 1; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* After a menu link is clicked the hover panel stays shut until the pointer leaves the nav. */
+.site-header .nav.nav-hidden .mega {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+}
+.site-header .nav-link svg {
+  stroke-width: 2.4;
+}
+
+/* Contrast: the current nav item sits on a tint, so it uses the stronger brand shade. */
+.nav-link.current{color:var(--brand-strong)}
+
+/* Footer section names that link to their section page keep the heading look. */
+.site-footer .foot-col h2 a{color:inherit;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;display:inline}
+.site-footer .foot-col h2 a:hover{color:var(--foot-accent);padding:0}
+
+/* Mega menu polish: solid panel, quick fade, packed columns (no empty grid gaps), contained scrolling. */
+.site-header .mega {
+  background: var(--surface);
+  transition: opacity .15s ease, transform .15s ease, visibility .15s;
+  max-height: calc(100dvh - var(--nav-h) - 16px);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 25%, transparent) transparent;
+}
+.site-header .mega-host:hover > .mega,
+.site-header .mega-host:focus-within > .mega { box-shadow: 0 24px 60px -20px rgba(0,0,0,.35), 0 0 0 1px var(--line); }
+.site-header .mega-cols.mega-dense {
+  display: block;
+  column-count: 5;
+  column-gap: 32px;
+  column-rule: 1px solid var(--line);
+  padding: 22px 28px 12px;
+}
+@media (max-width: 1500px) { .site-header .mega-cols.mega-dense { column-count: 4; } }
+.site-header .mega-dense .mg { break-inside: avoid; margin: 0 0 22px; }
+.site-header .mega-dense .mg h3 { margin-bottom: 6px; padding-bottom: 10px; }
+.site-header .mega-dense .mg a { padding: 5px 0; }
+.site-header .mega-dense .mg a.mg-all { margin-top: 2px; font-size: .8rem; }
+
+/* Entrance animations must never create a horizontal page scrollbar. */
+html, body { overflow-x: clip; }
+
+/* Premium 3D mockup stage: perspective, resting tilt, stacked layers, glass sheen, floor shadow. */
+.mk { perspective: 1400px; }
+.mk-stage { position: relative; transform-style: preserve-3d; transform: rotateY(-11deg) rotateX(5deg); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.mk-layer { position: absolute; border-radius: 1rem; border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 80%, transparent), color-mix(in srgb, var(--brand) 14%, transparent)); backdrop-filter: blur(6px); box-shadow: 0 18px 40px -18px rgba(11,42,39,.45); }
+.mk-layer-1 { inset: 14px -16px -2px 16px; transform: translateZ(-40px); opacity: .85; }
+.mk-layer-2 { inset: 28px -30px -14px 30px; transform: translateZ(-80px); opacity: .55; }
+.mk-win { transform: translateZ(0); box-shadow: 0 30px 60px -20px rgba(11,42,39,.55), 0 0 0 1px rgba(255,255,255,.06) inset; }
+.mk-sheen { pointer-events: none; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.22) 48%, transparent 60%); background-size: 250% 100%; animation: mk-sheen 6s ease-in-out infinite; mix-blend-mode: soft-light; }
+@keyframes mk-sheen { 0%, 55% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+.mk-floor { position: absolute; left: 8%; right: 8%; bottom: -6px; height: 22px; border-radius: 50%; background: radial-gradient(closest-side, rgba(11,42,39,.45), transparent); filter: blur(8px); transform: translateZ(-120px); }
+.mk-chip { transform: translateZ(60px); backdrop-filter: blur(4px); }
+@media (max-width: 640px) { .mk-stage { transform: none; } .mk-layer-2 { display: none; } .mk-layer-1 { inset: 12px -6px -2px 10px; } }
+
+/* Mockups: entrance, hover lift, floating chip, animated bars, live dot. All disabled for reduced motion. */
+.mk { animation: rise .7s ease-out both; }
+.mk-win { transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
+.mk-glow { transition: opacity .45s; }
+@media (hover: hover) {
+  .mk:hover .mk-stage { transform: rotateY(-4deg) rotateX(2deg) translateY(-6px); }
+  .mk:hover .mk-glow { opacity: .55; }
+}
+.mk-chip { animation: mk-float 4.5s ease-in-out infinite; }
+@keyframes mk-float { 50% { transform: translateY(-5px); } }
+.mk-grow { transform-origin: left center; animation: mk-grow .9s cubic-bezier(.2,.7,.2,1) .3s both; }
+@keyframes mk-grow { from { transform: scaleX(0); } }
+.mk-live { color: currentColor; animation: mk-pulse 2s ease-out infinite; }
+@keyframes mk-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 5px transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .mk, .mk-chip, .mk-grow, .mk-live, .mk-sheen { animation: none; }
+  .mk:hover .mk-stage { transform: rotateY(-11deg) rotateX(5deg); }
+}
+
+/* Legibility: no visible label below 12px, crisp text rendering. */
+html { text-rendering: optimizeLegibility; -webkit-text-size-adjust: 100%; }
+.fx-feat-tag, .site-footer .fx-feat-tag,
+.foot-label, .site-footer .foot-label,
+.hs-live, .hs-tile em, .hs-tile span,
+.fx-recog-txt small, .site-footer .fx-recog-txt small,
+.rc-platforms-txt small, .ba-cat-n small { font-size: max(.75rem, 12px); }
