@@ -11,10 +11,10 @@ type State =
   | { status: "error"; message: string };
 
 const input =
-  "mt-1.5 w-full rounded-lg border border-black/15 bg-surface px-3.5 py-3 text-base outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm";
+  "mt-1.5 w-full rounded-lg border border-black/15 bg-surface px-3.5 py-3 text-base outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-red-600 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200 dark:aria-[invalid=true]:ring-red-500/30 sm:text-sm";
 
 function Err({ id, msg }: { id: string; msg?: string }) {
-  return msg ? <span id={id} className="mt-1 block text-xs text-red-600 dark:text-red-400">{msg}</span> : null;
+  return msg ? <span id={id} role="alert" className="mt-1 block text-xs font-medium text-red-700 dark:text-red-300">⚠ {msg}</span> : null;
 }
 
 export function AskForm() {
@@ -24,6 +24,21 @@ export function AskForm() {
   const [len, setLen] = useState(0);
   const busy = useRef(false); // synchronous guard: state updates are async, double clicks are not
   const formRef = useRef<HTMLFormElement>(null);
+
+  /** Checks one field as the person leaves it (and while they fix it), using the same rules the server applies. */
+  function checkField(field: keyof SubmitErrors, anon = anonymous) {
+    const form = formRef.current;
+    if (!form) return;
+    const fd = new FormData(form);
+    const res = validateSubmission({
+      question: String(fd.get("question") ?? ""),
+      category: String(fd.get("category") ?? ""),
+      name: String(fd.get("name") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      anonymous: anon,
+    });
+    setErrors((prev) => ({ ...prev, [field]: res.errors[field] }));
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -80,19 +95,19 @@ export function AskForm() {
         <label className="text-sm font-medium">
           Your name
           <input name="name" autoComplete="name" maxLength={LIMITS.name} disabled={anonymous || sending} placeholder={anonymous ? "Hidden: you are anonymous" : "Optional"}
-            className={input} aria-invalid={Boolean(errors.name)} aria-describedby="e-name" />
+            className={input} aria-invalid={Boolean(errors.name)} aria-describedby="e-name" onBlur={() => checkField("name")} onChange={() => { if (errors.name) checkField("name"); }} />
           <Err id="e-name" msg={errors.name} />
         </label>
         <label className="text-sm font-medium">
           Email address
           <input name="email" type="email" autoComplete="email" maxLength={LIMITS.email} disabled={anonymous || sending} placeholder={anonymous ? "Hidden: you are anonymous" : "Optional, only for follow-up"}
-            className={input} aria-invalid={Boolean(errors.email)} aria-describedby="e-email" />
+            className={input} aria-invalid={Boolean(errors.email)} aria-describedby="e-email" onBlur={() => checkField("email")} onChange={() => { if (errors.email) checkField("email"); }} />
           <Err id="e-email" msg={errors.email} />
         </label>
 
         <label className="text-sm font-medium sm:col-span-2">
           Category *
-          <select name="category" defaultValue="" disabled={sending} required className={input} aria-invalid={Boolean(errors.category)} aria-describedby="e-cat">
+          <select name="category" defaultValue="" disabled={sending} required className={input} aria-invalid={Boolean(errors.category)} aria-describedby="e-cat" onBlur={() => checkField("category")} onChange={() => checkField("category")}>
             <option value="" disabled>Choose a category…</option>
             {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
@@ -102,7 +117,8 @@ export function AskForm() {
         <label className="text-sm font-medium sm:col-span-2">
           Your question *
           <textarea name="question" rows={6} required disabled={sending} maxLength={LIMITS.questionMax + 200}
-            onChange={(e) => setLen(e.target.value.trim().length)}
+            onChange={(e) => { setLen(e.target.value.trim().length); if (errors.question) checkField("question"); }}
+            onBlur={() => checkField("question")}
             placeholder="What would you like to ask?" className={`${input} resize-y`} aria-invalid={Boolean(errors.question)} aria-describedby="e-q c-q" />
           <span className="mt-1 flex items-start justify-between gap-3">
             <Err id="e-q" msg={errors.question} />
@@ -114,7 +130,7 @@ export function AskForm() {
 
         <div className="rounded-2xl bg-tint p-4 ring-1 ring-tint2 sm:col-span-2">
           <label className="flex cursor-pointer items-start gap-3 text-sm font-medium">
-            <input type="checkbox" checked={anonymous} disabled={sending} onChange={(e) => setAnonymous(e.target.checked)}
+            <input type="checkbox" checked={anonymous} disabled={sending} onChange={(e) => { setAnonymous(e.target.checked); if (e.target.checked) setErrors((p) => ({ ...p, name: undefined, email: undefined })); }}
               className="mt-0.5 h-5 w-5 shrink-0 accent-brand-700" aria-describedby="anon-help" />
             <span>
               Submit anonymously
@@ -141,6 +157,14 @@ export function AskForm() {
         <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Questions are reviewed before anything is published.
       </p>
 
+      {Object.values(errors).some(Boolean) && state.status !== "ok" && (
+        <div role="alert" className="mt-4 rounded-xl bg-red-50 p-4 text-sm text-red-800 ring-1 ring-red-200 dark:bg-red-950/40 dark:text-red-200 dark:ring-red-500/30">
+          <p className="font-semibold">Please fix the following before submitting:</p>
+          <ul className="mt-1 list-disc pl-5">
+            {Object.values(errors).filter(Boolean).map((m) => <li key={m}>{m}</li>)}
+          </ul>
+        </div>
+      )}
       <div role="status" aria-live="polite" className="mt-4 text-sm">
         {state.status === "ok" && (
           <p className="flex items-start gap-2 rounded-xl bg-tint p-4 text-link ring-1 ring-tint2">

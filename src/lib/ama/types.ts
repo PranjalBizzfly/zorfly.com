@@ -74,8 +74,11 @@ export function validateSubmission(input: Record<string, unknown>): { errors: Su
   if (typeof input.question !== "string" || !q) errors.question = "Please write your question.";
   else if (q.length < LIMITS.questionMin) errors.question = `Your question must be at least ${LIMITS.questionMin} characters.`;
   else if (q.length > LIMITS.questionMax) errors.question = `Your question must be ${LIMITS.questionMax} characters or fewer.`;
+  else if ((q.match(/\p{L}/gu) ?? []).length < 5 || /^(.)\1+$/u.test(q.replace(/\s/g, "")))
+    errors.question = "Please write your question in words, so we can understand it.";
+  else if ((q.match(/https?:\/\/|www\./gi) ?? []).length > 1) errors.question = "Please include at most one link in your question.";
 
-  if (!CATEGORIES.includes(input.category as Category)) errors.category = "Please choose a category.";
+  if (!CATEGORIES.includes(input.category as Category)) errors.category = "Please choose a category for your question.";
 
   if (input.anonymous !== true) {
     const name = cleanText(input.name);
