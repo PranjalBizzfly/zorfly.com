@@ -38,11 +38,15 @@ const INTRO_INIT = `(function(){try{document.documentElement.classList.add(sessi
 // Runs before first paint so the saved (or system) theme is applied without a flash.
 const THEME_INIT = `(function(){try{var t=localStorage.getItem("zorfly-theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})();`;
 
+// Lead tracking for the forms sent to Salesforge: keeps the utm_* values of the first landing URL for the
+// session and exposes salesforgeTracking() returning { page, utm }.
+const TRACKING_INIT = `(function(){var K="zorfly-utm",P=["source","medium","campaign","term","content"];try{var s=JSON.parse(sessionStorage.getItem(K)||"null");if(!s){s={};var q=new URLSearchParams(location.search);P.forEach(function(p){var v=q.get("utm_"+p);if(v)s[p]=v.slice(0,200)});sessionStorage.setItem(K,JSON.stringify(s))}window.__zfUtm=s}catch(e){window.__zfUtm={}}window.salesforgeTracking=function(){return{page:{url:location.href.slice(0,2000),title:document.title.slice(0,200)},utm:window.__zfUtm||{}}}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable} h-full`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT + INTRO_INIT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT + INTRO_INIT + TRACKING_INIT }} />
       </head>
       <body className="flex min-h-full flex-col">
         <Intro />

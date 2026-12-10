@@ -1,6 +1,11 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { validateContact } from "@/lib/form-validation";
 import { getCountry } from "@/lib/countries";
+import { sendLeadToSalesforge } from "@/lib/salesforge/sender";
+import { readTracking } from "@/lib/salesforge/tracking";
+
+// The background send can retry for ~36 s plus up to 10 s per try; give the function room on serverless hosts.
+export const maxDuration = 60;
 
 type Body = Record<string, unknown>;
 
@@ -29,35 +34,18 @@ export async function POST(req: Request) {
   }
 
   const country = getCountry(typeof body.country === "string" ? body.country : "");
-  const payload = {
-    kind: body.kind === "demo" ? "demo" : "contact",
+  const kind = body.kind === "demo" ? "demo" : "contact";
+  const submitted = {
     name: str(body.name, 60),
     email: str(body.email, 200),
-    country: country.iso,
     phone: `+${country.dial}${str(body.phone, 30).replace(/\s+/g, "")}`,
     company: str(body.company, 100),
     message: str(body.message, 2000),
-    source: "zorfly.com",
   };
+  const context = readTracking(body.tracking);
 
-  const webhook = process.env.CONTACT_WEBHOOK_URL;
-  if (!webhook) {
-    // No destination configured: do not pretend the message was received.
-    return NextResponse.json(
-      { error: "The contact form is not connected to a destination yet. Please try again later." },
-      { status: 503 },
-    );
-  }
-
-  try {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) throw new Error(String(res.status));
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "We could not deliver your message. Please try again." }, { status: 502 });
-  }
+  // Answer the visitor first, then send. Retries held in memory are lost on a restart; a lead that
+  // cannot be delivered (or has no listener) is saved for Resend on the Salesforge settings page.
+  after(() => sendLeadToSalesforge(kind, submitted, context));
+  return NextResponse.json({ ok: true });
 }

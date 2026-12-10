@@ -5,7 +5,7 @@
 - 300 routes from typed content in `src/content/pages/*.ts` (17 categories, counts in `src/content/categories.ts`), rendered by `src/app/[category]` and `src/app/[category]/[slug]`, plus a hand-built homepage.
 - Five page layouts (feature, workflow, guide, usecase, reference), mega menu + mobile menu, footer, breadcrumbs, FAQ accordions (native details), related links.
 - SEO: unique title/description/H1 per page (validated), canonical, Open Graph, JSON-LD (breadcrumb, WebPage, FAQPage, Organization), sitemap.xml, robots.txt, 404 page.
-- Contact and demo forms post to `/api/contact` (validation + honeypot). With no `CONTACT_WEBHOOK_URL` set it returns 503 and the UI says so; it never fakes success.
+- Contact and demo forms post to `/api/contact` (validation + honeypot). Leads go to a Salesforge inbound webhook after the visitor is answered (`src/lib/salesforge`); undelivered leads are kept for Resend on `/admin/salesforge`.
 
 ## Verified
 - `scripts/validate-content.ts`: 300 routes, 0 errors (unique slugs, titles, descriptions, H1s; valid related/CTA links).
@@ -19,5 +19,5 @@
 - Logo is a CSS "Z" tile; official logo file and brand hex values still needed.
 - Responsive/browser/accessibility audits were not run in a real browser; Lighthouse not run.
 - Legal pages are drafts needing legal review. Pricing pages publish no prices.
-- Contact destination (`CONTACT_WEBHOOK_URL`) must be configured before launch.
+- The Salesforge listener URL and secret must be set (env vars or `/admin/salesforge`) before launch.
 - Docs from the original list not yet written: project-overview, requirements, reference-website-audit, application-interface-audit, product-inventory, information-architecture, design-system, component-architecture, technical-architecture, seo-strategy, testing-report, deployment-guide, project-roadmap.

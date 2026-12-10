@@ -72,7 +72,12 @@ export function ContactForm({ kind }: { kind: "contact" | "demo" }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, hp_field: hp, kind }),
+        body: JSON.stringify({
+          ...values,
+          hp_field: hp,
+          kind,
+          tracking: (window as unknown as { salesforgeTracking?: () => unknown }).salesforgeTracking?.(),
+        }),
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string; fields?: FieldErrors };
       if (res.ok) {
