@@ -1,0 +1,90 @@
+.amaw{position:fixed;right:20px;bottom:20px;z-index:70}
+.amaw-fab{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border:0;border-radius:999px;cursor:pointer;color:#fff;font-weight:700;font-size:.92rem;background:linear-gradient(135deg,var(--color-brand-600,#1b8f80),var(--color-brand-800,#145b55));box-shadow:0 14px 30px -10px rgba(11,42,39,.6);transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s;animation:amaw-pulse 3.5s ease-in-out infinite}
+.amaw-fab svg{width:20px;height:20px}
+.amaw-fab:hover{transform:translateY(-3px) scale(1.04)}
+.amaw-fab:focus-visible,.amaw-x:focus-visible,.amaw-send button:focus-visible{outline:2px solid var(--color-brand-300,#6fdcca);outline-offset:3px}
+.amaw-fab.is-hidden{opacity:0;pointer-events:none;transform:scale(.8)}
+@keyframes amaw-pulse{0%,100%{box-shadow:0 14px 30px -10px rgba(11,42,39,.6),0 0 0 0 rgba(38,178,158,.45)}60%{box-shadow:0 14px 30px -10px rgba(11,42,39,.6),0 0 0 12px rgba(38,178,158,0)}}
+.amaw-panel{position:absolute;right:0;bottom:0;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 40px));display:flex;flex-direction:column;overflow:hidden;border-radius:20px;border:1px solid var(--line,#d8e5e3);background:var(--surface,#fff);color:var(--ink,#0b1a1b);box-shadow:0 30px 70px -20px rgba(11,42,39,.55);transform-origin:bottom right;opacity:0;transform:translateY(16px) scale(.92);visibility:hidden;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.amaw-panel.is-open{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.amaw-head{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;background:linear-gradient(135deg,var(--color-brand-700,#17736a),var(--color-brand-900,#0f3f3b))}
+.amaw-av{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#ffffff26}
+.amaw-av svg{width:20px;height:20px}
+.amaw-ht{display:flex;flex-direction:column;flex:1;line-height:1.25}
+.amaw-ht b{font-size:.98rem}
+.amaw-ht small{opacity:.8;font-size:.72rem}
+.amaw-x{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;color:#fff;background:#ffffff1f;cursor:pointer}
+.amaw-x:hover{background:#ffffff38}
+.amaw-x svg{width:18px;height:18px}
+.amaw-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg,#f5faf9)}
+.amaw-m{max-width:86%;padding:10px 12px;border-radius:16px;font-size:.88rem;line-height:1.5;overflow-wrap:anywhere;animation:amaw-in .25s ease-out}
+.amaw-m p{margin:0}
+.amaw-m.bot{align-self:flex-start;border-bottom-left-radius:4px;background:var(--surface,#fff);border:1px solid var(--line,#d8e5e3)}
+.amaw-m.me{align-self:flex-end;border-bottom-right-radius:4px;color:#fff;background:var(--color-brand-700,#17736a)}
+.amaw-m.err{border-color:#e5484d;color:#b42318}
+html.dark .amaw-m.err{color:#fca5a5}
+.amaw-a{margin-top:8px;font-size:.82rem}
+.amaw-a summary{cursor:pointer;font-weight:600}
+.amaw-a p{margin-top:4px;opacity:.85}
+.amaw-more{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;color:var(--brand,#17736a)}
+@keyframes amaw-in{from{opacity:0;transform:translateY(8px)}}
+.amaw-spin{width:18px;height:18px;animation:amaw-rot 1s linear infinite}
+@keyframes amaw-rot{to{transform:rotate(360deg)}}
+.amaw-form{padding:10px 12px 12px;border-top:1px solid var(--line,#d8e5e3);background:var(--surface,#fff);display:grid;gap:8px}
+.amaw-row{display:flex;gap:8px;align-items:center}
+.amaw-form select,.amaw-name,.amaw-send textarea{border:1px solid var(--line,#c9dad7);border-radius:10px;background:var(--bg,#f5faf9);color:inherit;font:inherit;font-size:16px;padding:8px 10px;min-width:0}
+@media(min-width:768px){.amaw-form select,.amaw-name,.amaw-send textarea{font-size:.85rem}}
+.amaw-form select{flex:1}
+.amaw-anon{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.amaw-send{display:flex;gap:8px;align-items:flex-end}
+.amaw-send textarea{flex:1;resize:none}
+.amaw-send button{display:grid;place-items:center;width:42px;height:42px;flex:none;border:0;border-radius:12px;color:#fff;cursor:pointer;background:var(--color-brand-700,#17736a)}
+.amaw-send button:disabled{opacity:.45;cursor:not-allowed}
+.amaw-send svg{width:18px;height:18px}
+@media(max-width:640px){
+  .amaw{right:12px;bottom:12px}
+  .amaw-fab span{display:none}
+  .amaw-fab{width:52px;height:52px;padding:0;justify-content:center}
+  .amaw-panel{position:fixed;right:8px;left:8px;bottom:8px;width:auto;height:min(75dvh,560px)}
+}
+html.has-mbar .amaw{bottom:84px}
+@media(max-width:640px){html.has-mbar .amaw-panel{bottom:8px}}
+/* The scroll up/down button sits above the chat launcher so the two never overlap. */
+button[aria-label^="Scroll to"]{bottom:5.5rem!important}
+html.has-mbar button[aria-label^="Scroll to"]{bottom:9.5rem!important}
+@media(prefers-reduced-motion:reduce){.amaw-fab{animation:none}.amaw-panel,.amaw-m{transition:none;animation:none}}
+
+.amaw-name{width:100%;box-sizing:border-box}
+.amaw-name[aria-invalid=true],.amaw-send textarea[aria-invalid=true]{border-color:#e5484d;box-shadow:0 0 0 2px #e5484d33}
+.amaw-err{display:block;margin-top:4px;font-size:.74rem;font-weight:600;color:#b42318}
+html.dark .amaw-err{color:#fca5a5}
+.amaw-meta{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;color:var(--ink-mute,#5a6e6c)}
+.amaw-over{color:#b42318;font-weight:700}
+
+/* Reference layout: details accordion, two-column fields, round send button */
+.amaw-form{gap:10px}
+.amaw-dh{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border:1px solid var(--line,#d8e5e3);border-radius:12px;background:var(--bg,#f5faf9);color:inherit;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;text-align:left}
+.amaw-dh span{flex:1}
+.amaw-dh svg{width:16px;height:16px;flex:none;opacity:.8;transition:transform .2s}
+.amaw-dh svg.flip{transform:rotate(180deg)}
+.amaw-details{display:grid;gap:8px}
+.amaw-anon{display:flex;align-items:flex-start;gap:10px;white-space:normal}
+.amaw-anon input{width:18px;height:18px;margin-top:2px;accent-color:var(--color-brand-700,#17736a)}
+.amaw-anon b{display:block;font-size:.84rem}
+.amaw-anon small{display:block;font-weight:400;opacity:.7;font-size:.74rem}
+.amaw-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.amaw-two input,.amaw-details select{width:100%;box-sizing:border-box;border:1px solid var(--line,#c9dad7);border-radius:12px;background:var(--bg,#f5faf9);color:inherit;font:inherit;font-size:16px;padding:10px 12px;min-width:0}
+.amaw-details select[aria-invalid=true],.amaw-two input[aria-invalid=true]{border-color:#e5484d;box-shadow:0 0 0 2px #e5484d33}
+@media(min-width:768px){.amaw-two input,.amaw-details select{font-size:.85rem}}
+@media(max-width:380px){.amaw-two{grid-template-columns:1fr}}
+.amaw-send textarea{border-radius:14px;padding:10px 12px;min-height:56px}
+.amaw-send button{width:44px;height:44px;border-radius:50%}
+.amaw-meta{justify-content:flex-end;text-align:right}
+
+/* Keep the conversation visible even when errors are showing */
+.amaw-log{min-height:110px}
+.amaw-err{font-size:.72rem;line-height:1.35;margin-top:3px}
+.amaw-two{align-items:start}
+.amaw-meta{align-items:flex-start;flex-wrap:wrap}
+.amaw-meta>span:last-child{margin-left:auto;white-space:nowrap}
+.amaw-send button:disabled{opacity:.5}

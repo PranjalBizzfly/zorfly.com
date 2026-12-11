@@ -222,9 +222,9 @@ export function Footer() {
           </div>
           <PaymentIcons />
         </div>
-        <div className="inner fb-row fb-legal">
-          <span>© {new Date().getFullYear()} Zorfly. All Rights Reserved.</span>
-          <span>
+        <div className="inner fb-legal fb-center">
+          <span className="fb-copy">© {new Date().getFullYear()} Zorfly. All Rights Reserved.</span>
+          <span className="fb-made">
             Made With{" "}
             <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">mengo.si</a>
           </span>

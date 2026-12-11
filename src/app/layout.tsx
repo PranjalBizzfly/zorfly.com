@@ -7,6 +7,7 @@ import { Intro } from "@/components/Intro";
 import { ScrollToggle } from "@/components/ScrollToggle";
 import { DepthFx } from "@/components/DepthFx";
 import { Footer } from "@/components/Footer";
+import { AmaWidget } from "@/components/ama/AmaWidget";
 import { SITE_URL } from "@/lib/site";
 import { buildMenu, HOME_LINK, navLinkTo } from "@/lib/nav";
 
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <AmaWidget />
       </body>
     </html>
   );

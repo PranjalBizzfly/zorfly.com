@@ -10,6 +10,7 @@ import { TypedText } from "@/components/TypedText";
 import { ProductTour } from "@/components/ProductTour";
 import { StatsBand, type StatItem } from "@/components/StatsBand";
 import { HeroScene } from "@/components/HeroScene";
+import { OpenAmaButton } from "@/components/ama/AmaWidget";
 import { ReportCard } from "@/components/ReportCard";
 import "./home-3d.css";
 import { navLinkTo } from "@/lib/nav";
@@ -128,9 +129,6 @@ export default function Home() {
                 {demo.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link href={R("/company/how-it-works")} className="hr-btn hr-btn-ghost">See How It Works</Link>
-              <Link href="/ama" className="hr-btn hr-btn-ghost">
-                <MessageCircleQuestion className="h-4 w-4" aria-hidden="true" /> Ask Me Anything
-              </Link>
             </div>
             <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5">
               {["Webcam proctoring", "Automated scoring", "Role-based access"].map((p) => (
@@ -390,7 +388,7 @@ export default function Home() {
               {demo.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a href={APP_LOGIN_URL} className="btn-outline">Sign In</a>
-            <Link href="/ama#ask" className="btn-outline"><MessageCircleQuestion className="h-4 w-4" aria-hidden="true" /> Ask Me Anything</Link>
+            <OpenAmaButton className="btn-outline"><MessageCircleQuestion className="h-4 w-4" aria-hidden="true" /> Ask Me Anything</OpenAmaButton>
           </div>
         </div>
       </section>
